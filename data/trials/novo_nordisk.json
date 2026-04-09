@@ -1,0 +1,293 @@
+[
+  {
+    "nct_id": "NCT01272219",
+    "title": "SUSTAIN 6: Semaglutide Cardiovascular Outcomes in Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3297,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2013-02-12",
+    "completion_date": "2016-03-04",
+    "results_date": "2016-09-16",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03548987",
+    "title": "STEP 1: Semaglutide 2.4 mg in Adults With Overweight or Obesity",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1961,
+    "conditions": [
+      "Obesity"
+    ],
+    "start_date": "2018-06-05",
+    "completion_date": "2020-03-31",
+    "results_date": "2021-02-10",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03985890",
+    "title": "PIONEER 10: Oral Semaglutide in Japanese Adults With Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 458,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2018-06-15",
+    "completion_date": "2019-09-30",
+    "results_date": "2020-03-01",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01720446",
+    "title": "LEADER: Liraglutide Cardiovascular Outcomes in Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 9340,
+    "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "Cardiovascular Disease"
+    ],
+    "start_date": "2010-09-01",
+    "completion_date": "2015-12-31",
+    "results_date": "2016-06-13",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03574597",
+    "title": "STEP 2: Semaglutide 2.4 mg in Adults With Overweight/Obesity and Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1210,
+    "conditions": [
+      "Obesity",
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2018-06-11",
+    "completion_date": "2020-04-30",
+    "results_date": "2021-03-18",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT05035095",
+    "title": "SELECT: Semaglutide 2.4 mg Cardiovascular Outcomes in Adults With Overweight/Obesity",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 17604,
+    "conditions": [
+      "Obesity",
+      "Cardiovascular Disease"
+    ],
+    "start_date": "2018-10-31",
+    "completion_date": "2023-07-28",
+    "results_date": "2023-08-08",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04074161",
+    "title": "FLOW: Semaglutide in CKD Associated With Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3533,
+    "conditions": [
+      "Chronic Kidney Disease",
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2019-06-19",
+    "completion_date": "2024-01-10",
+    "results_date": "2024-05-24",
+    "primary_endpoints": [
+      "Sustained decline in eGFR, ESKD, renal or CV death"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01394952",
+    "title": "DEVOTE: Insulin Degludec Cardiovascular Safety in Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 7637,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2013-10-17",
+    "completion_date": "2016-10-02",
+    "results_date": "2017-06-12",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02906930",
+    "title": "PIONEER 6: Oral Semaglutide Cardiovascular Outcomes in Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3183,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2017-06-12",
+    "completion_date": "2018-10-31",
+    "results_date": "2019-06-11",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01191268",
+    "title": "Long-Term Efficacy of Liraglutide 3.0 mg in Weight Management",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3731,
+    "conditions": [
+      "Obesity"
+    ],
+    "start_date": "2011-06-01",
+    "completion_date": "2013-03-22",
+    "results_date": "2015-07-02",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01777282",
+    "title": "SUSTAIN 7: Semaglutide vs Dulaglutide in Type 2 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1201,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2015-01-14",
+    "completion_date": "2016-05-17",
+    "results_date": "2017-09-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03819153",
+    "title": "STEP 4: Semaglutide 2.4 mg Withdrawal in Adults With Overweight/Obesity",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 902,
+    "conditions": [
+      "Obesity"
+    ],
+    "start_date": "2018-10-22",
+    "completion_date": "2020-02-21",
+    "results_date": "2021-03-02",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03914326",
+    "title": "PIONEER 9: Oral Semaglutide Safety in Type 2 Diabetes Long-Term Extension",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 243,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2018-01-10",
+    "completion_date": "2019-12-31",
+    "results_date": "2020-06-15",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01076426",
+    "title": "NN304-1595: Insulin Detemir vs NPH Insulin in Pregnant Women With Type 1 Diabetes",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 310,
+    "conditions": [
+      "Diabetes Mellitus, Type 1"
+    ],
+    "start_date": "2008-04-14",
+    "completion_date": "2012-02-29",
+    "results_date": "2012-05-31",
+    "primary_endpoints": [
+      "Change in HbA1c",
+      "Maternal hypoglycemia"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02453711",
+    "title": "STEP 3: Semaglutide 2.4 mg Plus Intensive Behavioral Therapy in Obesity",
+    "sponsor": "Novo Nordisk",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 611,
+    "conditions": [
+      "Obesity"
+    ],
+    "start_date": "2018-06-04",
+    "completion_date": "2020-04-30",
+    "results_date": "2021-02-24",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  }
+]

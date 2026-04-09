@@ -1,0 +1,17 @@
+{
+  "last_close_price_vs_favorable_rate": {
+    "rho": -0.2381,
+    "p_value": 0.412278,
+    "n": 14
+  },
+  "last_close_price_vs_softness": {
+    "rho": -0.4945,
+    "p_value": 0.07225,
+    "n": 14
+  },
+  "last_close_price_vs_pre_car": {
+    "rho": -0.622,
+    "p_value": 0.01755,
+    "n": 14
+  }
+}

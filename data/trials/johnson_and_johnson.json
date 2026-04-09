@@ -1,0 +1,484 @@
+[
+  {
+    "nct_id": "NCT02213171",
+    "title": "MONARCH 2: Abemaciclib Plus Fulvestrant in HR+/HER2- Advanced Breast Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 669,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2014-08-13",
+    "completion_date": "2017-06-20",
+    "results_date": "2017-09-28",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01609764",
+    "title": "IMBRUVICA: Ibrutinib vs Chlorambucil in Treatment-Naive CLL/SLL",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 269,
+    "conditions": [
+      "Chronic Lymphocytic Leukemia"
+    ],
+    "start_date": "2012-06-06",
+    "completion_date": "2015-12-31",
+    "results_date": "2016-06-15",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02477696",
+    "title": "CARTITUDE-1: Ciltacabtagene Autoleucel in Relapsed/Refractory Multiple Myeloma",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 113,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2017-07-28",
+    "completion_date": "2021-12-15",
+    "results_date": "2022-04-01",
+    "primary_endpoints": [
+      "Overall response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02035163",
+    "title": "TITAN: Apalutamide Plus ADT in Metastatic Castration-Sensitive Prostate Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1052,
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "start_date": "2015-12-18",
+    "completion_date": "2019-08-30",
+    "results_date": "2019-05-31",
+    "primary_endpoints": [
+      "Overall survival",
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01165125",
+    "title": "Long-term Safety of Canagliflozin in Type 2 Diabetes Mellitus",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 5536,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2010-08-18",
+    "completion_date": "2013-06-30",
+    "results_date": "2014-01-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01596751",
+    "title": "CANVAS Program: Cardiovascular Assessment Study of Canagliflozin",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 10142,
+    "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "Cardiovascular Disease"
+    ],
+    "start_date": "2009-12-16",
+    "completion_date": "2017-02-28",
+    "results_date": "2017-06-12",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01578629",
+    "title": "SUSTAIN 7: Semaglutide vs Dulaglutide in Type 2 Diabetes",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1201,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2015-01-14",
+    "completion_date": "2016-05-17",
+    "results_date": "2017-09-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01804686",
+    "title": "PALOMA-3: Palbociclib Plus Fulvestrant in HR+ Metastatic Breast Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 521,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2013-10-30",
+    "completion_date": "2016-04-13",
+    "results_date": "2016-11-01",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00651261",
+    "title": "Efficacy of Paliperidone Palmitate in Schizophrenia Relapse Prevention",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 849,
+    "conditions": [
+      "Schizophrenia"
+    ],
+    "start_date": "2007-03-05",
+    "completion_date": "2010-02-28",
+    "results_date": "2010-07-15",
+    "primary_endpoints": [
+      "Time to relapse"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02140255",
+    "title": "ARASENS: Darolutamide Plus ADT Plus Docetaxel in Metastatic Hormone-Sensitive Prostate Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1306,
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "start_date": "2016-02-01",
+    "completion_date": "2021-10-25",
+    "results_date": "2022-02-17",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00927576",
+    "title": "CONCERTO: Dapagliflozin Add-On to Metformin vs Sulfonylurea in Type 2 Diabetes",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 814,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2009-06-22",
+    "completion_date": "2012-03-15",
+    "results_date": "2013-02-01",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02187588",
+    "title": "Safety Extension of Guselkumab in Moderate-to-Severe Plaque Psoriasis",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 884,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2014-07-16",
+    "completion_date": "2018-03-31",
+    "results_date": "2018-09-15",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01578369",
+    "title": "VOYAGE 1: Guselkumab vs Adalimumab in Moderate-to-Severe Plaque Psoriasis",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 837,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2014-12-18",
+    "completion_date": "2016-06-30",
+    "results_date": "2017-07-13",
+    "primary_endpoints": [
+      "PASI 90 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03268135",
+    "title": "Long-Term Open-Label Extension of Erdafitinib in Urothelial Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 228,
+    "conditions": [
+      "Urothelial Carcinoma"
+    ],
+    "start_date": "2017-11-28",
+    "completion_date": "2022-06-30",
+    "results_date": "2023-01-15",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01695343",
+    "title": "DARZALEX: Daratumumab Monotherapy in Heavily Pretreated Multiple Myeloma",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 148,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2013-08-01",
+    "completion_date": "2015-01-14",
+    "results_date": "2016-01-06",
+    "primary_endpoints": [
+      "Overall response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02076594",
+    "title": "POLLUX: Daratumumab Plus Lenalidomide/Dex vs Lenalidomide/Dex in Relapsed/Refractory Myeloma",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 569,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2014-06-16",
+    "completion_date": "2017-03-07",
+    "results_date": "2017-06-05",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03061838",
+    "title": "Effectiveness of Esketamine Nasal Spray in Treatment-Resistant Depression",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 346,
+    "conditions": [
+      "Major Depressive Disorder"
+    ],
+    "start_date": "2017-04-06",
+    "completion_date": "2019-02-28",
+    "results_date": "2019-09-15",
+    "primary_endpoints": [
+      "Change in MADRS total score"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02497781",
+    "title": "SPARTAN: Apalutamide vs Placebo in Non-Metastatic Castration-Resistant Prostate Cancer",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1207,
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "start_date": "2013-10-28",
+    "completion_date": "2017-05-19",
+    "results_date": "2018-02-08",
+    "primary_endpoints": [
+      "Metastasis-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00136629",
+    "title": "Long-Term Safety of Risperidone in Elderly Patients With Dementia",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 245,
+    "conditions": [
+      "Dementia"
+    ],
+    "start_date": "2004-09-01",
+    "completion_date": "2007-03-30",
+    "results_date": "2008-07-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01087307",
+    "title": "Rivaroxaban vs Warfarin in Patients With Non-Valvular Atrial Fibrillation",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 14264,
+    "conditions": [
+      "Atrial Fibrillation"
+    ],
+    "start_date": "2006-12-15",
+    "completion_date": "2010-05-15",
+    "results_date": "2011-08-10",
+    "primary_endpoints": [
+      "Stroke",
+      "Systemic embolism"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03138681",
+    "title": "MAGELLAN: Rivaroxaban vs Enoxaparin for VTE Prophylaxis in Acutely Ill Medical Patients",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 8101,
+    "conditions": [
+      "Venous Thromboembolism"
+    ],
+    "start_date": "2007-03-15",
+    "completion_date": "2010-04-30",
+    "results_date": "2011-11-01",
+    "primary_endpoints": [
+      "Composite of VTE events"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02281318",
+    "title": "Long-Term Efficacy and Safety of Ustekinumab in Crohn's Disease",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1281,
+    "conditions": [
+      "Crohn's Disease"
+    ],
+    "start_date": "2015-01-22",
+    "completion_date": "2018-06-30",
+    "results_date": "2019-03-01",
+    "primary_endpoints": [
+      "Clinical remission at week 44"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01423253",
+    "title": "Tolerability of Paliperidone Palmitate 3-Month Formulation in Schizophrenia",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1429,
+    "conditions": [
+      "Schizophrenia"
+    ],
+    "start_date": "2011-10-04",
+    "completion_date": "2015-03-27",
+    "results_date": "2016-04-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event rate"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT00787553",
+    "title": "REMICADE: Infliximab in Ankylosing Spondylitis Long-Term Outcomes",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 563,
+    "conditions": [
+      "Ankylosing Spondylitis"
+    ],
+    "start_date": "2005-06-01",
+    "completion_date": "2009-02-28",
+    "results_date": "2010-01-15",
+    "primary_endpoints": [
+      "ASAS40 response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02046720",
+    "title": "Nipocalimab in Generalized Myasthenia Gravis",
+    "sponsor": "Johnson & Johnson",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 196,
+    "conditions": [
+      "Myasthenia Gravis"
+    ],
+    "start_date": "2021-03-15",
+    "completion_date": "2024-06-30",
+    "results_date": "2024-11-01",
+    "primary_endpoints": [
+      "Change in MG-ADL score"
+    ],
+    "has_results": true,
+    "favorable": false
+  }
+]

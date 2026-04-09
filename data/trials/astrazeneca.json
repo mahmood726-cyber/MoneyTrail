@@ -1,0 +1,489 @@
+[
+  {
+    "nct_id": "NCT02677116",
+    "title": "FLAURA: Osimertinib vs Standard EGFR-TKI in First-Line EGFR-Mutant NSCLC",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 556,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2014-12-19",
+    "completion_date": "2017-06-12",
+    "results_date": "2017-11-18",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01772004",
+    "title": "DECLARE-TIMI 58: Dapagliflozin Cardiovascular Outcomes in Type 2 Diabetes",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 17160,
+    "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "Cardiovascular Disease"
+    ],
+    "start_date": "2013-04-25",
+    "completion_date": "2018-09-18",
+    "results_date": "2018-11-10",
+    "primary_endpoints": [
+      "MACE",
+      "Cardiovascular death",
+      "Hospitalization for heart failure"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03491150",
+    "title": "DAPA-HF: Dapagliflozin in Heart Failure With Reduced Ejection Fraction",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4744,
+    "conditions": [
+      "Heart Failure"
+    ],
+    "start_date": "2017-02-15",
+    "completion_date": "2019-06-17",
+    "results_date": "2019-09-19",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Hospitalization for heart failure"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02302131",
+    "title": "MYSTIC: Durvalumab Plus Tremelimumab vs Chemotherapy in First-Line NSCLC",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1118,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2015-07-27",
+    "completion_date": "2019-01-18",
+    "results_date": "2018-12-06",
+    "primary_endpoints": [
+      "Overall survival",
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01283048",
+    "title": "PLATO Extension: Ticagrelor Long-Term Safety After ACS",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 21162,
+    "conditions": [
+      "Acute Coronary Syndrome"
+    ],
+    "start_date": "2007-02-01",
+    "completion_date": "2010-12-31",
+    "results_date": "2011-08-26",
+    "primary_endpoints": [
+      "Safety",
+      "Bleeding events"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01585233",
+    "title": "PACIFIC: Durvalumab After Chemoradiotherapy in Unresectable Stage III NSCLC",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 713,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2014-05-29",
+    "completion_date": "2017-04-11",
+    "results_date": "2017-09-08",
+    "primary_endpoints": [
+      "Progression-free survival",
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03149679",
+    "title": "HIMALAYA: Tremelimumab Plus Durvalumab in Unresectable Hepatocellular Carcinoma",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1171,
+    "conditions": [
+      "Hepatocellular Carcinoma"
+    ],
+    "start_date": "2017-10-27",
+    "completion_date": "2021-03-30",
+    "results_date": "2022-01-21",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02000622",
+    "title": "SOLO-1: Olaparib Maintenance in BRCA-Mutated Advanced Ovarian Cancer",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 391,
+    "conditions": [
+      "Ovarian Cancer"
+    ],
+    "start_date": "2013-09-16",
+    "completion_date": "2017-06-30",
+    "results_date": "2018-10-21",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04191486",
+    "title": "DELIVER: Dapagliflozin in Heart Failure With Preserved Ejection Fraction",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 6263,
+    "conditions": [
+      "Heart Failure"
+    ],
+    "start_date": "2018-08-15",
+    "completion_date": "2022-04-05",
+    "results_date": "2022-08-26",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Hospitalization for heart failure"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03529110",
+    "title": "ADAURA: Osimertinib as Adjuvant Therapy in Resected EGFR-Mutant NSCLC",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 682,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2015-11-12",
+    "completion_date": "2022-01-30",
+    "results_date": "2020-06-05",
+    "primary_endpoints": [
+      "Disease-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02099058",
+    "title": "BEYOND: Budesonide/Formoterol vs Tiotropium in Moderate-to-Severe COPD",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2441,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2015-01-12",
+    "completion_date": "2017-05-31",
+    "results_date": "2018-02-01",
+    "primary_endpoints": [
+      "Change in FEV1"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01327612",
+    "title": "PEGASUS-TIMI 54: Ticagrelor in Patients With Prior MI",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 21162,
+    "conditions": [
+      "Myocardial Infarction"
+    ],
+    "start_date": "2010-10-01",
+    "completion_date": "2014-02-28",
+    "results_date": "2015-03-14",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03513562",
+    "title": "Safety of Benralizumab in Severe Eosinophilic Asthma",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1576,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2016-09-27",
+    "completion_date": "2019-03-31",
+    "results_date": "2019-08-15",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02454959",
+    "title": "POLO: Olaparib Maintenance in BRCA-Mutated Metastatic Pancreatic Cancer",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 154,
+    "conditions": [
+      "Pancreatic Cancer"
+    ],
+    "start_date": "2015-02-23",
+    "completion_date": "2019-01-15",
+    "results_date": "2019-06-02",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03016936",
+    "title": "AURORA: Anifrolumab in Moderate-to-Severe Systemic Lupus Erythematosus",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 362,
+    "conditions": [
+      "Systemic Lupus Erythematosus"
+    ],
+    "start_date": "2017-03-22",
+    "completion_date": "2019-07-09",
+    "results_date": "2020-01-21",
+    "primary_endpoints": [
+      "BICLA response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00574782",
+    "title": "Long-Term Efficacy of Quetiapine XR in Bipolar Depression",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 584,
+    "conditions": [
+      "Bipolar Disorder"
+    ],
+    "start_date": "2007-03-01",
+    "completion_date": "2009-08-31",
+    "results_date": "2010-06-15",
+    "primary_endpoints": [
+      "Change in MADRS total score"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02132949",
+    "title": "LYNPARZA: Olaparib vs Enzalutamide/Abiraterone in BRCA-Mutated Prostate Cancer",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 796,
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "start_date": "2018-09-05",
+    "completion_date": "2021-01-11",
+    "results_date": "2021-06-03",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01132846",
+    "title": "SIGNIFY: Ivabradine in Stable Coronary Artery Disease",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 19102,
+    "conditions": [
+      "Coronary Artery Disease"
+    ],
+    "start_date": "2009-11-01",
+    "completion_date": "2013-09-30",
+    "results_date": "2014-08-29",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Myocardial infarction"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03726879",
+    "title": "Long-Term Safety of Tezepelumab in Severe Uncontrolled Asthma",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 960,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2019-01-08",
+    "completion_date": "2022-06-30",
+    "results_date": "2022-12-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01896869",
+    "title": "PREVYMIS: Letermovir for CMV Prophylaxis After Stem Cell Transplant",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 565,
+    "conditions": [
+      "Cytomegalovirus Infection"
+    ],
+    "start_date": "2014-06-10",
+    "completion_date": "2016-12-31",
+    "results_date": "2017-01-05",
+    "primary_endpoints": [
+      "Clinically significant CMV infection"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02403271",
+    "title": "THEMIS: Ticagrelor in Diabetic Patients With Stable Coronary Artery Disease",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 19220,
+    "conditions": [
+      "Coronary Artery Disease",
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2014-03-01",
+    "completion_date": "2018-07-15",
+    "results_date": "2019-09-01",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00327795",
+    "title": "Safety and Efficacy of Rosuvastatin in Adolescents With Heterozygous Familial Hypercholesterolemia",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 176,
+    "conditions": [
+      "Heterozygous Familial Hypercholesterolemia"
+    ],
+    "start_date": "2006-06-01",
+    "completion_date": "2008-04-30",
+    "results_date": "2009-01-15",
+    "primary_endpoints": [
+      "Change in LDL cholesterol"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01624987",
+    "title": "DAPA-CKD: Dapagliflozin in CKD With and Without Type 2 Diabetes",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4304,
+    "conditions": [
+      "Chronic Kidney Disease"
+    ],
+    "start_date": "2017-02-02",
+    "completion_date": "2020-06-12",
+    "results_date": "2020-09-24",
+    "primary_endpoints": [
+      "Sustained decline in eGFR, ESKD, renal or cardiovascular death"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04568499",
+    "title": "AZD7442 (Tixagevimab/Cilgavimab) for Pre-Exposure Prophylaxis of COVID-19",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 5197,
+    "conditions": [
+      "COVID-19"
+    ],
+    "start_date": "2020-11-20",
+    "completion_date": "2022-03-31",
+    "results_date": "2022-04-20",
+    "primary_endpoints": [
+      "Symptomatic COVID-19"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04592484",
+    "title": "Efficacy of AZD1222 COVID-19 Vaccine in US Population",
+    "sponsor": "AstraZeneca",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 32451,
+    "conditions": [
+      "COVID-19"
+    ],
+    "start_date": "2020-08-28",
+    "completion_date": "2021-06-30",
+    "results_date": "2021-03-25",
+    "primary_endpoints": [
+      "Symptomatic COVID-19"
+    ],
+    "has_results": true,
+    "favorable": true
+  }
+]

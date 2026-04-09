@@ -1,0 +1,390 @@
+[
+  {
+    "nct_id": "NCT01462955",
+    "title": "DELIVER: Mepolizumab in Severe Eosinophilic COPD",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1621,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2017-03-21",
+    "completion_date": "2019-07-30",
+    "results_date": "2019-10-28",
+    "primary_endpoints": [
+      "Annual rate of moderate-to-severe exacerbations"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01691521",
+    "title": "MUSE: Mepolizumab in Severe Eosinophilic Asthma",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 576,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2012-11-09",
+    "completion_date": "2014-09-30",
+    "results_date": "2014-09-08",
+    "primary_endpoints": [
+      "Annualized rate of exacerbations"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02105948",
+    "title": "DOLOMITES: Daprodustat vs Darbepoetin Alfa in CKD-Associated Anaemia",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3872,
+    "conditions": [
+      "Chronic Kidney Disease",
+      "Anaemia"
+    ],
+    "start_date": "2016-02-25",
+    "completion_date": "2020-02-20",
+    "results_date": "2021-11-07",
+    "primary_endpoints": [
+      "Change in hemoglobin",
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03444714",
+    "title": "DREAMM-3: Belantamab Mafodotin vs Pomalidomide/Dexamethasone in Relapsed/Refractory Myeloma",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 325,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2019-01-17",
+    "completion_date": "2022-07-22",
+    "results_date": "2022-12-10",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02369549",
+    "title": "SALFORD LUNG: Fluticasone Furoate/Vilanterol vs Usual Care in COPD",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 4233,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2012-03-16",
+    "completion_date": "2015-09-30",
+    "results_date": "2017-09-04",
+    "primary_endpoints": [
+      "Rate of moderate/severe COPD exacerbations"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02135159",
+    "title": "MONALEESA-2: Ribociclib Plus Letrozole in HR+/HER2- Advanced Breast Cancer",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 668,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2014-01-27",
+    "completion_date": "2016-10-30",
+    "results_date": "2016-12-10",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01853280",
+    "title": "Cabotegravir + Rilpivirine Long-Acting Injectable in HIV-1",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 618,
+    "conditions": [
+      "HIV Infection"
+    ],
+    "start_date": "2016-03-01",
+    "completion_date": "2019-06-30",
+    "results_date": "2019-03-06",
+    "primary_endpoints": [
+      "Viral load suppression"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02341560",
+    "title": "Dolutegravir Plus Lamivudine as Maintenance in HIV-1",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 631,
+    "conditions": [
+      "HIV Infection"
+    ],
+    "start_date": "2015-02-10",
+    "completion_date": "2017-03-31",
+    "results_date": "2017-07-24",
+    "primary_endpoints": [
+      "Viral load suppression"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00262223",
+    "title": "Safety of Rotarix Rotavirus Vaccine in Healthy Infants",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 63225,
+    "conditions": [
+      "Rotavirus Infection"
+    ],
+    "start_date": "2003-08-01",
+    "completion_date": "2005-12-31",
+    "results_date": "2006-06-28",
+    "primary_endpoints": [
+      "Intussusception incidence",
+      "Safety"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT03760510",
+    "title": "ARIA: Dostarlimab Plus Chemotherapy in Primary Advanced or Recurrent Endometrial Cancer",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 494,
+    "conditions": [
+      "Endometrial Cancer"
+    ],
+    "start_date": "2019-03-15",
+    "completion_date": "2023-01-06",
+    "results_date": "2023-03-27",
+    "primary_endpoints": [
+      "Progression-free survival",
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03474107",
+    "title": "Niraparib in Platinum-Sensitive Recurrent Ovarian Cancer Maintenance",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 553,
+    "conditions": [
+      "Ovarian Cancer"
+    ],
+    "start_date": "2016-07-18",
+    "completion_date": "2019-06-14",
+    "results_date": "2019-09-28",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02799472",
+    "title": "Open-Label Safety Extension of Nucala (Mepolizumab) in Asthma",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1598,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2016-10-03",
+    "completion_date": "2020-03-31",
+    "results_date": "2020-08-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02076984",
+    "title": "MOMENTUM: Momelotinib vs Danazol in Anemia-Associated Myelofibrosis",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 195,
+    "conditions": [
+      "Myelofibrosis"
+    ],
+    "start_date": "2020-06-10",
+    "completion_date": "2022-05-31",
+    "results_date": "2022-06-12",
+    "primary_endpoints": [
+      "TSS response rate",
+      "Transfusion independence"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01302106",
+    "title": "Shingrix: Efficacy of Recombinant Zoster Vaccine in Adults 50 Years and Older",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 15411,
+    "conditions": [
+      "Herpes Zoster"
+    ],
+    "start_date": "2010-08-04",
+    "completion_date": "2014-07-31",
+    "results_date": "2015-04-28",
+    "primary_endpoints": [
+      "Herpes zoster incidence"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00720876",
+    "title": "Benlysta: Belimumab in SLE - BLISS-76",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 819,
+    "conditions": [
+      "Systemic Lupus Erythematosus"
+    ],
+    "start_date": "2007-02-28",
+    "completion_date": "2010-02-28",
+    "results_date": "2011-03-16",
+    "primary_endpoints": [
+      "SRI response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT04545060",
+    "title": "Blenrep: Belantamab Mafodotin Monotherapy in Relapsed/Refractory Multiple Myeloma",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 218,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2018-01-15",
+    "completion_date": "2019-11-08",
+    "results_date": "2020-02-01",
+    "primary_endpoints": [
+      "Overall response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02807363",
+    "title": "Long-Term Tolerability and Safety of Cabotegravir LA in HIV Prevention",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4570,
+    "conditions": [
+      "HIV Prevention"
+    ],
+    "start_date": "2016-12-05",
+    "completion_date": "2020-11-30",
+    "results_date": "2020-11-09",
+    "primary_endpoints": [
+      "HIV incidence"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01614236",
+    "title": "TRILOGY: Closed Triple vs Dual Therapy for COPD Prevention of Exacerbations",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1810,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2014-06-06",
+    "completion_date": "2017-04-28",
+    "results_date": "2018-02-22",
+    "primary_endpoints": [
+      "Rate of moderate/severe COPD exacerbations"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03170960",
+    "title": "DREAMM-2: Belantamab Mafodotin in Relapsed/Refractory Myeloma Safety Extension",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 196,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2018-06-01",
+    "completion_date": "2021-12-31",
+    "results_date": "2022-06-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02555397",
+    "title": "PARAGON-HF: Sacubitril/Valsartan in Heart Failure With Preserved Ejection Fraction",
+    "sponsor": "GSK",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4822,
+    "conditions": [
+      "Heart Failure"
+    ],
+    "start_date": "2014-07-18",
+    "completion_date": "2018-06-28",
+    "results_date": "2019-09-01",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Hospitalization for heart failure"
+    ],
+    "has_results": true,
+    "favorable": false
+  }
+]

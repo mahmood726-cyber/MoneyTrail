@@ -1,0 +1,392 @@
+[
+  {
+    "nct_id": "NCT01854918",
+    "title": "DUPIXENT: Dupilumab in Moderate-to-Severe Atopic Dermatitis",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 671,
+    "conditions": [
+      "Atopic Dermatitis"
+    ],
+    "start_date": "2014-06-05",
+    "completion_date": "2016-01-08",
+    "results_date": "2016-10-01",
+    "primary_endpoints": [
+      "IGA response",
+      "EASI 75 response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02414854",
+    "title": "LIBERTY ASTHMA QUEST: Dupilumab in Uncontrolled Persistent Asthma",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1902,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2015-06-18",
+    "completion_date": "2017-06-30",
+    "results_date": "2018-05-21",
+    "primary_endpoints": [
+      "Annualized rate of severe asthma exacerbations"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01627132",
+    "title": "ODYSSEY LONG TERM: Alirocumab in High Cardiovascular Risk Patients on Maximally Tolerated Statin",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2341,
+    "conditions": [
+      "Hypercholesterolemia"
+    ],
+    "start_date": "2012-11-01",
+    "completion_date": "2014-11-13",
+    "results_date": "2015-03-15",
+    "primary_endpoints": [
+      "Change in LDL cholesterol"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02462486",
+    "title": "ODYSSEY OUTCOMES: Alirocumab Cardiovascular Outcomes Study",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 18924,
+    "conditions": [
+      "Acute Coronary Syndrome"
+    ],
+    "start_date": "2012-11-02",
+    "completion_date": "2017-11-03",
+    "results_date": "2018-03-10",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02277717",
+    "title": "Efficacy of Sarilumab vs Adalimumab in Rheumatoid Arthritis",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 369,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2014-12-03",
+    "completion_date": "2016-06-27",
+    "results_date": "2017-06-22",
+    "primary_endpoints": [
+      "Change in DAS28-ESR"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01340664",
+    "title": "Lixisenatide vs Placebo as Add-On to Basal Insulin in Type 2 Diabetes",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 496,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2011-02-15",
+    "completion_date": "2012-10-31",
+    "results_date": "2013-03-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01304992",
+    "title": "REGN727/SAR236553: Efficacy of Alirocumab in Heterozygous Familial Hypercholesterolemia",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 486,
+    "conditions": [
+      "Heterozygous Familial Hypercholesterolemia"
+    ],
+    "start_date": "2013-02-07",
+    "completion_date": "2014-05-20",
+    "results_date": "2015-01-15",
+    "primary_endpoints": [
+      "Change in LDL cholesterol"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03930121",
+    "title": "LIBERTY-COPD: Dupilumab in COPD With Type 2 Inflammation",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 939,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2020-03-23",
+    "completion_date": "2023-03-31",
+    "results_date": "2023-09-09",
+    "primary_endpoints": [
+      "Annualized rate of moderate-to-severe exacerbations"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01462617",
+    "title": "Insulin Glargine 300 U/mL vs 100 U/mL in Type 2 Diabetes on Basal Insulin Plus OADs",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 811,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2012-06-26",
+    "completion_date": "2013-12-17",
+    "results_date": "2014-06-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00683306",
+    "title": "Safety of Dronedarone in Patients With Permanent Atrial Fibrillation",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3236,
+    "conditions": [
+      "Atrial Fibrillation"
+    ],
+    "start_date": "2008-05-01",
+    "completion_date": "2011-07-13",
+    "results_date": "2011-11-14",
+    "primary_endpoints": [
+      "Stroke",
+      "Cardiovascular death",
+      "Hospitalization"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02912559",
+    "title": "Fitusiran Prophylaxis in Hemophilia A or B With Inhibitors",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 62,
+    "conditions": [
+      "Hemophilia"
+    ],
+    "start_date": "2018-01-16",
+    "completion_date": "2021-03-31",
+    "results_date": "2021-07-12",
+    "primary_endpoints": [
+      "Annualized bleeding rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01854866",
+    "title": "Long-Term Safety of Dupilumab in Moderate-to-Severe Atopic Dermatitis",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2677,
+    "conditions": [
+      "Atopic Dermatitis"
+    ],
+    "start_date": "2015-01-08",
+    "completion_date": "2019-06-30",
+    "results_date": "2019-12-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01730040",
+    "title": "Sutimlimab (BIVV009) in Cold Agglutinin Disease",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 24,
+    "conditions": [
+      "Cold Agglutinin Disease"
+    ],
+    "start_date": "2017-10-16",
+    "completion_date": "2019-10-31",
+    "results_date": "2020-06-26",
+    "primary_endpoints": [
+      "Hemoglobin response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02296801",
+    "title": "LIBERTY SINUS: Dupilumab in Chronic Rhinosinusitis With Nasal Polyps",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 276,
+    "conditions": [
+      "Chronic Rhinosinusitis"
+    ],
+    "start_date": "2016-02-11",
+    "completion_date": "2018-08-29",
+    "results_date": "2019-02-02",
+    "primary_endpoints": [
+      "Change in nasal polyp score",
+      "Change in nasal congestion score"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03724136",
+    "title": "Avalglucosidase Alfa vs Alglucosidase Alfa in Late-Onset Pompe Disease",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 100,
+    "conditions": [
+      "Pompe Disease"
+    ],
+    "start_date": "2018-11-19",
+    "completion_date": "2021-06-30",
+    "results_date": "2021-10-04",
+    "primary_endpoints": [
+      "Change in respiratory function (FVC)"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01263600",
+    "title": "ELIXA: Lixisenatide Cardiovascular Outcomes in Type 2 Diabetes",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 6068,
+    "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "Acute Coronary Syndrome"
+    ],
+    "start_date": "2010-07-01",
+    "completion_date": "2014-11-30",
+    "results_date": "2015-06-08",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02649582",
+    "title": "Cemiplimab in Advanced Cutaneous Squamous Cell Carcinoma",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 193,
+    "conditions": [
+      "Squamous Cell Carcinoma"
+    ],
+    "start_date": "2016-04-11",
+    "completion_date": "2019-03-30",
+    "results_date": "2020-08-01",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01998880",
+    "title": "Long-Term Safety Extension of Sarilumab in Rheumatoid Arthritis",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2575,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2013-11-11",
+    "completion_date": "2017-07-31",
+    "results_date": "2018-01-15",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT00463580",
+    "title": "APHRODITE: Rimonabant in Overweight/Obese Type 2 Diabetic Patients",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 366,
+    "conditions": [
+      "Obesity",
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2005-10-01",
+    "completion_date": "2008-04-30",
+    "results_date": "2008-11-01",
+    "primary_endpoints": [
+      "Change in HbA1c",
+      "Change in body weight"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT04988035",
+    "title": "Dupilumab in Chronic Obstructive Pulmonary Disease — BOREAS Extension",
+    "sponsor": "Sanofi",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 605,
+    "conditions": [
+      "Chronic Obstructive Pulmonary Disease"
+    ],
+    "start_date": "2021-07-15",
+    "completion_date": "2024-12-31",
+    "results_date": "2025-06-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  }
+]

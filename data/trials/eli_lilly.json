@@ -1,0 +1,485 @@
+[
+  {
+    "nct_id": "NCT01876511",
+    "title": "SURPASS-1: Tirzepatide Monotherapy in Type 2 Diabetes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 478,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2019-06-03",
+    "completion_date": "2020-11-27",
+    "results_date": "2021-02-04",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03548935",
+    "title": "SURMOUNT-1: Tirzepatide for Obesity Treatment",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2539,
+    "conditions": [
+      "Obesity"
+    ],
+    "start_date": "2019-12-11",
+    "completion_date": "2022-04-14",
+    "results_date": "2022-06-04",
+    "primary_endpoints": [
+      "Percent change in body weight"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01764646",
+    "title": "MONARCH-1: Abemaciclib Monotherapy in Refractory HR+/HER2- Breast Cancer",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 132,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2014-08-01",
+    "completion_date": "2017-07-31",
+    "results_date": "2017-09-12",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02008916",
+    "title": "EXPEDITION3: Solanezumab in Mild Alzheimer's Dementia",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2129,
+    "conditions": [
+      "Alzheimer's Disease"
+    ],
+    "start_date": "2013-07-16",
+    "completion_date": "2016-10-07",
+    "results_date": "2016-11-23",
+    "primary_endpoints": [
+      "Change in ADAS-Cog14"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03887455",
+    "title": "TRAILBLAZER-ALZ 2: Donanemab in Early Symptomatic Alzheimer's Disease",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1736,
+    "conditions": [
+      "Alzheimer's Disease"
+    ],
+    "start_date": "2020-06-15",
+    "completion_date": "2023-06-30",
+    "results_date": "2023-07-17",
+    "primary_endpoints": [
+      "Change in iADRS"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02477800",
+    "title": "SURPASS-2: Tirzepatide vs Semaglutide in Type 2 Diabetes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1879,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2019-05-30",
+    "completion_date": "2021-02-05",
+    "results_date": "2021-06-25",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01210911",
+    "title": "Ramucirumab Plus Docetaxel vs Placebo in Second-Line NSCLC",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1253,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2010-12-08",
+    "completion_date": "2013-08-30",
+    "results_date": "2014-04-12",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01168973",
+    "title": "REGAIN: Galcanezumab for Treatment of Chronic Migraine",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1113,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2016-01-11",
+    "completion_date": "2017-09-13",
+    "results_date": "2018-04-15",
+    "primary_endpoints": [
+      "Change in monthly migraine headache days"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00843817",
+    "title": "AWARD-1: Dulaglutide vs Exenatide in Type 2 Diabetes on Metformin and Pioglitazone",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 978,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2010-08-02",
+    "completion_date": "2012-09-07",
+    "results_date": "2013-06-25",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02477787",
+    "title": "SURPASS-3: Tirzepatide vs Insulin Degludec in Type 2 Diabetes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1444,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2019-05-28",
+    "completion_date": "2021-05-27",
+    "results_date": "2021-09-01",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01668784",
+    "title": "LOXO-292: Selpercatinib in RET-Altered Thyroid and NSCLC",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 702,
+    "conditions": [
+      "Non-small Cell Lung Cancer",
+      "Thyroid Cancer"
+    ],
+    "start_date": "2017-05-04",
+    "completion_date": "2021-09-14",
+    "results_date": "2022-06-05",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03710486",
+    "title": "Olanzapine/Samidorphan for Schizophrenia and Bipolar I Disorder",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 561,
+    "conditions": [
+      "Schizophrenia"
+    ],
+    "start_date": "2018-11-14",
+    "completion_date": "2020-06-30",
+    "results_date": "2020-12-10",
+    "primary_endpoints": [
+      "Change in PANSS total score"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01701089",
+    "title": "CYRAMZA: Ramucirumab Plus Paclitaxel vs Placebo Plus Paclitaxel in Gastric Cancer",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 665,
+    "conditions": [
+      "Gastric Cancer"
+    ],
+    "start_date": "2012-01-06",
+    "completion_date": "2013-10-30",
+    "results_date": "2014-01-05",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02099578",
+    "title": "Long-Term Safety of Baricitinib in Rheumatoid Arthritis",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 3492,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2012-01-01",
+    "completion_date": "2017-12-31",
+    "results_date": "2018-08-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT03023150",
+    "title": "MONARCH-E: Abemaciclib as Adjuvant in HR+/HER2- High-Risk Early Breast Cancer",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 5637,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2017-07-25",
+    "completion_date": "2021-06-30",
+    "results_date": "2020-09-20",
+    "primary_endpoints": [
+      "Disease-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01478282",
+    "title": "Safety and Efficacy of Ixekizumab in Moderate-to-Severe Plaque Psoriasis",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1296,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2012-04-23",
+    "completion_date": "2014-08-31",
+    "results_date": "2016-02-10",
+    "primary_endpoints": [
+      "PASI 75 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02925117",
+    "title": "Open-Label Galcanezumab Safety Extension for Episodic Migraine",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 842,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2016-05-01",
+    "completion_date": "2018-11-30",
+    "results_date": "2019-06-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT00594425",
+    "title": "Prasugrel vs Clopidogrel After PCI for Acute Coronary Syndromes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 13608,
+    "conditions": [
+      "Acute Coronary Syndrome"
+    ],
+    "start_date": "2004-11-01",
+    "completion_date": "2007-07-31",
+    "results_date": "2007-11-04",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Myocardial infarction",
+      "Stroke"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01227135",
+    "title": "Necitumumab Plus Gemcitabine/Cisplatin in Squamous NSCLC",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1093,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2010-02-01",
+    "completion_date": "2013-11-30",
+    "results_date": "2014-06-01",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03985293",
+    "title": "Mirikizumab vs Secukinumab in Moderate-to-Severe Plaque Psoriasis",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1465,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2019-09-30",
+    "completion_date": "2021-11-30",
+    "results_date": "2022-04-01",
+    "primary_endpoints": [
+      "PASI 90 response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02702102",
+    "title": "Baricitinib in Moderate-to-Severe Atopic Dermatitis",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 624,
+    "conditions": [
+      "Atopic Dermatitis"
+    ],
+    "start_date": "2016-03-08",
+    "completion_date": "2018-05-30",
+    "results_date": "2019-03-15",
+    "primary_endpoints": [
+      "IGA response",
+      "EASI 75 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00328172",
+    "title": "Efficacy of Duloxetine in Generalized Anxiety Disorder in Elderly Patients",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 291,
+    "conditions": [
+      "Generalized Anxiety Disorder"
+    ],
+    "start_date": "2006-06-01",
+    "completion_date": "2008-01-31",
+    "results_date": "2009-05-15",
+    "primary_endpoints": [
+      "Change in HAM-A total score"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01951690",
+    "title": "Empagliflozin Plus Linagliptin as Add-On to Metformin in Type 2 Diabetes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 686,
+    "conditions": [
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2013-09-20",
+    "completion_date": "2015-03-27",
+    "results_date": "2016-01-15",
+    "primary_endpoints": [
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04252664",
+    "title": "SURMOUNT-2: Tirzepatide in Overweight Adults With Type 2 Diabetes",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 938,
+    "conditions": [
+      "Obesity",
+      "Diabetes Mellitus, Type 2"
+    ],
+    "start_date": "2020-10-01",
+    "completion_date": "2022-07-28",
+    "results_date": "2023-04-28",
+    "primary_endpoints": [
+      "Percent change in body weight",
+      "Change in HbA1c"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01202773",
+    "title": "Olaratumab Plus Doxorubicin in Advanced Soft Tissue Sarcoma",
+    "sponsor": "Eli Lilly",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 509,
+    "conditions": [
+      "Soft Tissue Sarcoma"
+    ],
+    "start_date": "2015-12-15",
+    "completion_date": "2019-01-22",
+    "results_date": "2019-07-26",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  }
+]

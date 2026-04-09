@@ -1,0 +1,483 @@
+[
+  {
+    "nct_id": "NCT01846507",
+    "title": "IMvigor211: Atezolizumab vs Chemotherapy in Platinum-Treated Advanced Urothelial Carcinoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 931,
+    "conditions": [
+      "Urothelial Carcinoma"
+    ],
+    "start_date": "2014-02-14",
+    "completion_date": "2017-03-28",
+    "results_date": "2017-09-15",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02420691",
+    "title": "IMpower150: Atezolizumab With Bevacizumab and Chemotherapy in Metastatic Non-Squamous NSCLC",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1202,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2015-03-16",
+    "completion_date": "2018-01-22",
+    "results_date": "2018-06-20",
+    "primary_endpoints": [
+      "Progression-free survival",
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01903993",
+    "title": "APHINITY: Pertuzumab Plus Trastuzumab Plus Chemotherapy as Adjuvant Therapy in HER2-Positive Early Breast Cancer",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4805,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2011-11-01",
+    "completion_date": "2016-12-20",
+    "results_date": "2017-06-05",
+    "primary_endpoints": [
+      "Disease-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01685762",
+    "title": "GADOLIN: Obinutuzumab Plus Bendamustine Versus Bendamustine in Rituximab-Refractory Follicular Lymphoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 413,
+    "conditions": [
+      "Follicular Lymphoma"
+    ],
+    "start_date": "2012-09-05",
+    "completion_date": "2015-04-30",
+    "results_date": "2016-01-28",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02008227",
+    "title": "IMmotion151: Atezolizumab Plus Bevacizumab vs Sunitinib in Advanced Renal Cell Carcinoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 915,
+    "conditions": [
+      "Renal Cell Carcinoma"
+    ],
+    "start_date": "2014-06-02",
+    "completion_date": "2019-01-30",
+    "results_date": "2019-05-15",
+    "primary_endpoints": [
+      "Progression-free survival",
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01120184",
+    "title": "JACOB: Pertuzumab Plus Trastuzumab and Chemotherapy in HER2-Positive Metastatic Gastric or Gastro-Oesophageal Junction Cancer",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 780,
+    "conditions": [
+      "Gastric Cancer"
+    ],
+    "start_date": "2013-03-14",
+    "completion_date": "2017-06-30",
+    "results_date": "2018-02-10",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01633970",
+    "title": "MARIANNE: Trastuzumab Emtansine Plus Pertuzumab vs Trastuzumab Plus Taxane in HER2-Positive Metastatic Breast Cancer",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1095,
+    "conditions": [
+      "Breast Cancer"
+    ],
+    "start_date": "2012-06-15",
+    "completion_date": "2015-08-30",
+    "results_date": "2016-06-01",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01039389",
+    "title": "ALEX: Alectinib vs Crizotinib in ALK-Positive Advanced NSCLC",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 303,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2014-08-18",
+    "completion_date": "2017-02-09",
+    "results_date": "2017-06-06",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01759602",
+    "title": "MURANO: Venetoclax Plus Rituximab vs Bendamustine Plus Rituximab in Relapsed/Refractory CLL",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 389,
+    "conditions": [
+      "Chronic Lymphocytic Leukemia"
+    ],
+    "start_date": "2014-02-12",
+    "completion_date": "2017-05-17",
+    "results_date": "2018-03-15",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02763566",
+    "title": "HAVEN 3: Emicizumab Prophylaxis in Hemophilia A Without Inhibitors",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 152,
+    "conditions": [
+      "Hemophilia A"
+    ],
+    "start_date": "2016-10-26",
+    "completion_date": "2018-09-14",
+    "results_date": "2019-01-10",
+    "primary_endpoints": [
+      "Annualized bleeding rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01972711",
+    "title": "GALLIUM: Obinutuzumab-Based vs Rituximab-Based Therapy in Untreated Follicular Lymphoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1202,
+    "conditions": [
+      "Follicular Lymphoma"
+    ],
+    "start_date": "2014-01-07",
+    "completion_date": "2016-09-30",
+    "results_date": "2017-06-15",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01583530",
+    "title": "Long-Term Safety of Pirfenidone in Patients With Idiopathic Pulmonary Fibrosis",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 1058,
+    "conditions": [
+      "Idiopathic Pulmonary Fibrosis"
+    ],
+    "start_date": "2012-07-05",
+    "completion_date": "2015-06-30",
+    "results_date": "2016-04-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02031458",
+    "title": "SAKK: Obinutuzumab Plus Chlorambucil in CLL",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 781,
+    "conditions": [
+      "Chronic Lymphocytic Leukemia"
+    ],
+    "start_date": "2012-03-01",
+    "completion_date": "2015-11-30",
+    "results_date": "2016-08-01",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01966380",
+    "title": "OAK: Atezolizumab vs Docetaxel in Previously Treated NSCLC",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1225,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2014-03-11",
+    "completion_date": "2016-08-30",
+    "results_date": "2016-10-18",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00324207",
+    "title": "ACTEMRA: Tocilizumab Monotherapy vs Adalimumab in Rheumatoid Arthritis",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 326,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2008-06-01",
+    "completion_date": "2010-03-31",
+    "results_date": "2011-05-01",
+    "primary_endpoints": [
+      "Change in DAS28"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02684006",
+    "title": "IMspire150: Atezolizumab Plus Vemurafenib Plus Cobimetinib in BRAFV600 Melanoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 514,
+    "conditions": [
+      "Melanoma"
+    ],
+    "start_date": "2016-06-02",
+    "completion_date": "2019-10-31",
+    "results_date": "2020-06-15",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03125902",
+    "title": "MORPHEUS-Lung: Atezolizumab Combinations in First-Line NSCLC",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 302,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2017-05-30",
+    "completion_date": "2020-12-15",
+    "results_date": "2021-04-10",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03281369",
+    "title": "STARTRK-2: Entrectinib in NTRK/ROS1/ALK Fusion-Positive Solid Tumors",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 504,
+    "conditions": [
+      "Solid Tumors"
+    ],
+    "start_date": "2015-11-01",
+    "completion_date": "2020-06-30",
+    "results_date": "2020-12-01",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02564263",
+    "title": "Safety Extension of Emicizumab in Persons With Hemophilia A",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 401,
+    "conditions": [
+      "Hemophilia A"
+    ],
+    "start_date": "2015-11-16",
+    "completion_date": "2019-05-30",
+    "results_date": "2020-01-15",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01691898",
+    "title": "SPRING: Vismodegib in Advanced Basal Cell Carcinoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1232,
+    "conditions": [
+      "Basal Cell Carcinoma"
+    ],
+    "start_date": "2011-05-01",
+    "completion_date": "2015-04-30",
+    "results_date": "2016-02-01",
+    "primary_endpoints": [
+      "Tumor response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04177108",
+    "title": "SKYSCRAPER-01: Tiragolumab Plus Atezolizumab vs Placebo Plus Atezolizumab in PD-L1 High NSCLC",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 534,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2020-01-06",
+    "completion_date": "2023-09-30",
+    "results_date": "2024-03-15",
+    "primary_endpoints": [
+      "Overall survival",
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02492568",
+    "title": "SpiritHIT: Risdiplam in Infants With Type 1 Spinal Muscular Atrophy",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 122,
+    "conditions": [
+      "Spinal Muscular Atrophy"
+    ],
+    "start_date": "2018-03-15",
+    "completion_date": "2021-11-30",
+    "results_date": "2022-04-01",
+    "primary_endpoints": [
+      "Motor milestone response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01642004",
+    "title": "COPTAC: Cobimetinib Plus Vemurafenib in BRAF V600-Mutant Melanoma",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 495,
+    "conditions": [
+      "Melanoma"
+    ],
+    "start_date": "2013-01-08",
+    "completion_date": "2015-01-16",
+    "results_date": "2015-11-02",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02350530",
+    "title": "Ocrelizumab Open-Label Extension in Relapsing Multiple Sclerosis",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 829,
+    "conditions": [
+      "Multiple Sclerosis"
+    ],
+    "start_date": "2015-04-01",
+    "completion_date": "2020-12-31",
+    "results_date": "2021-06-15",
+    "primary_endpoints": [
+      "Safety",
+      "Annualized relapse rate"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02188940",
+    "title": "OPERA I: Ocrelizumab vs Interferon Beta-1a in Relapsing Multiple Sclerosis",
+    "sponsor": "Roche",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 821,
+    "conditions": [
+      "Multiple Sclerosis"
+    ],
+    "start_date": "2012-09-13",
+    "completion_date": "2015-04-30",
+    "results_date": "2016-09-15",
+    "primary_endpoints": [
+      "Annualized relapse rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  }
+]

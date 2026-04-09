@@ -1,0 +1,291 @@
+[
+  {
+    "nct_id": "NCT01764464",
+    "title": "FOURIER: Evolocumab Cardiovascular Outcomes in Patients on Statin Therapy",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 27564,
+    "conditions": [
+      "Cardiovascular Disease"
+    ],
+    "start_date": "2013-01-08",
+    "completion_date": "2017-02-10",
+    "results_date": "2017-03-17",
+    "primary_endpoints": [
+      "MACE"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02059850",
+    "title": "SPARROWHAWK: Erenumab in Episodic Migraine Prevention",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 955,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2014-04-03",
+    "completion_date": "2016-07-11",
+    "results_date": "2017-05-28",
+    "primary_endpoints": [
+      "Change in monthly migraine days"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01174004",
+    "title": "PREVAIL: Denosumab vs Zoledronic Acid in Castration-Resistant Prostate Cancer With Bone Metastases",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1901,
+    "conditions": [
+      "Prostate Cancer"
+    ],
+    "start_date": "2006-04-01",
+    "completion_date": "2010-11-16",
+    "results_date": "2011-02-25",
+    "primary_endpoints": [
+      "Time to first skeletal-related event"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01185509",
+    "title": "FREEDOM Extension: Long-Term Denosumab in Postmenopausal Osteoporosis",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 4550,
+    "conditions": [
+      "Osteoporosis"
+    ],
+    "start_date": "2004-08-01",
+    "completion_date": "2012-10-31",
+    "results_date": "2012-10-24",
+    "primary_endpoints": [
+      "Vertebral fracture incidence"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02157831",
+    "title": "ARISE: Erenumab in Episodic Migraine",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 577,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2015-03-02",
+    "completion_date": "2016-11-16",
+    "results_date": "2017-11-30",
+    "primary_endpoints": [
+      "Change in monthly migraine days"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01627249",
+    "title": "Blinatumomab vs Standard Chemotherapy in Relapsed/Refractory B-Precursor ALL",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 405,
+    "conditions": [
+      "Acute Lymphoblastic Leukemia"
+    ],
+    "start_date": "2014-02-19",
+    "completion_date": "2017-05-30",
+    "results_date": "2017-03-01",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03150381",
+    "title": "Long-Term Safety of Erenumab in Chronic Migraine",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1070,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2017-06-02",
+    "completion_date": "2020-12-31",
+    "results_date": "2021-04-15",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02785939",
+    "title": "CodeBreaK 200: Sotorasib vs Docetaxel in KRAS G12C Mutant NSCLC",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 345,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2020-06-04",
+    "completion_date": "2022-08-22",
+    "results_date": "2022-10-20",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02059876",
+    "title": "STRIVE: Erenumab in Episodic Migraine Prevention",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 955,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2014-04-03",
+    "completion_date": "2016-07-11",
+    "results_date": "2017-11-30",
+    "primary_endpoints": [
+      "Change in monthly migraine days"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00091832",
+    "title": "Denosumab in Postmenopausal Osteoporosis: Fracture Prevention",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 7868,
+    "conditions": [
+      "Osteoporosis"
+    ],
+    "start_date": "2004-07-01",
+    "completion_date": "2008-06-30",
+    "results_date": "2009-08-11",
+    "primary_endpoints": [
+      "New vertebral fracture",
+      "Hip fracture",
+      "Nonvertebral fracture"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01611272",
+    "title": "Carfilzomib Plus Dexamethasone vs Bortezomib Plus Dexamethasone in Relapsed Multiple Myeloma",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 929,
+    "conditions": [
+      "Multiple Myeloma"
+    ],
+    "start_date": "2012-06-20",
+    "completion_date": "2015-03-30",
+    "results_date": "2015-07-23",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00881920",
+    "title": "REMS: Romosozumab in Postmenopausal Women With Osteoporosis",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 7180,
+    "conditions": [
+      "Osteoporosis"
+    ],
+    "start_date": "2009-06-01",
+    "completion_date": "2014-06-30",
+    "results_date": "2016-09-18",
+    "primary_endpoints": [
+      "New vertebral fracture"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02346071",
+    "title": "Tezepelumab in Severe Uncontrolled Asthma (PATHWAY)",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 550,
+    "conditions": [
+      "Asthma"
+    ],
+    "start_date": "2015-04-01",
+    "completion_date": "2017-07-31",
+    "results_date": "2017-09-07",
+    "primary_endpoints": [
+      "Annualized asthma exacerbation rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02406521",
+    "title": "Biosimilar Adalimumab (ABP 501) vs Adalimumab in Moderate-to-Severe Psoriasis",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 350,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2014-06-01",
+    "completion_date": "2015-09-30",
+    "results_date": "2016-07-01",
+    "primary_endpoints": [
+      "PASI 75 response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01285609",
+    "title": "Omecamtiv Mecarbil in Heart Failure With Reduced Ejection Fraction",
+    "sponsor": "Amgen",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 8256,
+    "conditions": [
+      "Heart Failure"
+    ],
+    "start_date": "2017-01-25",
+    "completion_date": "2020-10-13",
+    "results_date": "2020-10-08",
+    "primary_endpoints": [
+      "Cardiovascular death",
+      "Heart failure events"
+    ],
+    "has_results": true,
+    "favorable": false
+  }
+]

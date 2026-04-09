@@ -1,0 +1,392 @@
+[
+  {
+    "nct_id": "NCT02041533",
+    "title": "CheckMate 227: Nivolumab Plus Ipilimumab vs Chemotherapy in First-Line NSCLC",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1739,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2015-05-27",
+    "completion_date": "2019-09-27",
+    "results_date": "2018-07-16",
+    "primary_endpoints": [
+      "Overall survival",
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01721772",
+    "title": "CheckMate 067: Nivolumab Plus Ipilimumab vs Nivolumab vs Ipilimumab in Advanced Melanoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 945,
+    "conditions": [
+      "Melanoma"
+    ],
+    "start_date": "2013-07-10",
+    "completion_date": "2016-12-30",
+    "results_date": "2015-05-31",
+    "primary_endpoints": [
+      "Progression-free survival",
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02231749",
+    "title": "CheckMate 214: Nivolumab Plus Ipilimumab vs Sunitinib in Advanced Renal Cell Carcinoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1096,
+    "conditions": [
+      "Renal Cell Carcinoma"
+    ],
+    "start_date": "2014-10-10",
+    "completion_date": "2018-06-30",
+    "results_date": "2018-04-05",
+    "primary_endpoints": [
+      "Overall survival",
+      "Objective response rate",
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02125461",
+    "title": "CheckMate 238: Nivolumab vs Ipilimumab as Adjuvant Therapy in Resected Stage III/IV Melanoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 906,
+    "conditions": [
+      "Melanoma"
+    ],
+    "start_date": "2015-03-30",
+    "completion_date": "2017-12-13",
+    "results_date": "2017-09-10",
+    "primary_endpoints": [
+      "Recurrence-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02388763",
+    "title": "CheckMate 459: Nivolumab vs Sorafenib in First-Line Advanced Hepatocellular Carcinoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 743,
+    "conditions": [
+      "Hepatocellular Carcinoma"
+    ],
+    "start_date": "2016-02-18",
+    "completion_date": "2019-10-29",
+    "results_date": "2019-06-24",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01626222",
+    "title": "ELIQUIS: Apixaban vs Aspirin for VTE Prevention After Hip or Knee Replacement",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 6528,
+    "conditions": [
+      "Venous Thromboembolism"
+    ],
+    "start_date": "2012-01-15",
+    "completion_date": "2014-08-30",
+    "results_date": "2015-03-01",
+    "primary_endpoints": [
+      "Composite of VTE events"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03043209",
+    "title": "CheckMate 743: Nivolumab Plus Ipilimumab in Unresectable Malignant Pleural Mesothelioma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 605,
+    "conditions": [
+      "Mesothelioma"
+    ],
+    "start_date": "2017-11-24",
+    "completion_date": "2020-04-03",
+    "results_date": "2020-08-10",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01568827",
+    "title": "Apixaban Long-Term Extension in Atrial Fibrillation",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 18201,
+    "conditions": [
+      "Atrial Fibrillation"
+    ],
+    "start_date": "2010-12-01",
+    "completion_date": "2014-01-30",
+    "results_date": "2015-01-15",
+    "primary_endpoints": [
+      "Safety",
+      "Stroke",
+      "Systemic embolism"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT02684825",
+    "title": "Liso-cel (Breyanzi) in Relapsed/Refractory Large B-Cell Lymphoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 269,
+    "conditions": [
+      "Diffuse Large B-Cell Lymphoma"
+    ],
+    "start_date": "2017-03-06",
+    "completion_date": "2020-11-30",
+    "results_date": "2021-06-23",
+    "primary_endpoints": [
+      "Complete response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01734928",
+    "title": "CheckMate 017: Nivolumab vs Docetaxel in Previously Treated Squamous NSCLC",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 272,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2012-10-16",
+    "completion_date": "2015-07-02",
+    "results_date": "2015-03-09",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03003000",
+    "title": "Long-Term Safety of Deucravacitinib in Moderate-to-Severe Psoriasis",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1020,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2018-06-18",
+    "completion_date": "2022-12-31",
+    "results_date": "2023-04-15",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01673594",
+    "title": "CheckMate 025: Nivolumab vs Everolimus in Previously Treated Advanced Renal Cell Carcinoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 821,
+    "conditions": [
+      "Renal Cell Carcinoma"
+    ],
+    "start_date": "2012-10-03",
+    "completion_date": "2015-06-30",
+    "results_date": "2015-09-25",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02535078",
+    "title": "CheckMate 816: Neoadjuvant Nivolumab Plus Chemotherapy in Resectable NSCLC",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 773,
+    "conditions": [
+      "Non-small Cell Lung Cancer"
+    ],
+    "start_date": "2017-02-23",
+    "completion_date": "2021-06-30",
+    "results_date": "2022-04-11",
+    "primary_endpoints": [
+      "Event-free survival",
+      "Pathological complete response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT00785850",
+    "title": "Dasatinib vs Imatinib in Newly Diagnosed Chronic Phase CML",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 519,
+    "conditions": [
+      "Chronic Myeloid Leukemia"
+    ],
+    "start_date": "2008-12-01",
+    "completion_date": "2012-06-15",
+    "results_date": "2013-04-01",
+    "primary_endpoints": [
+      "Complete cytogenetic response at 12 months"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02076594",
+    "title": "CheckMate 648: Nivolumab Plus Ipilimumab vs Chemotherapy in First-Line Esophageal Squamous Cell Carcinoma",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 970,
+    "conditions": [
+      "Esophageal Cancer"
+    ],
+    "start_date": "2018-12-14",
+    "completion_date": "2021-07-09",
+    "results_date": "2021-06-04",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02366143",
+    "title": "Abatacept vs Adalimumab in GCA",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 82,
+    "conditions": [
+      "Giant Cell Arteritis"
+    ],
+    "start_date": "2015-05-18",
+    "completion_date": "2019-09-30",
+    "results_date": "2021-01-15",
+    "primary_endpoints": [
+      "Sustained remission"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02267382",
+    "title": "Nivolumab Plus Low-Dose Ipilimumab in DNA Mismatch Repair-Deficient Metastatic Colorectal Cancer",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 119,
+    "conditions": [
+      "Colorectal Cancer"
+    ],
+    "start_date": "2014-10-01",
+    "completion_date": "2017-09-30",
+    "results_date": "2018-01-20",
+    "primary_endpoints": [
+      "Objective response rate"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01474135",
+    "title": "Safety of Belatacept Conversion in Kidney Transplantation",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 325,
+    "conditions": [
+      "Kidney Transplant"
+    ],
+    "start_date": "2012-02-01",
+    "completion_date": "2015-08-31",
+    "results_date": "2016-04-01",
+    "primary_endpoints": [
+      "Safety",
+      "Acute rejection rate"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT00078806",
+    "title": "Abatacept vs Infliximab in Rheumatoid Arthritis With Inadequate Response to Methotrexate",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 431,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2004-08-01",
+    "completion_date": "2007-04-30",
+    "results_date": "2008-09-15",
+    "primary_endpoints": [
+      "Change in DAS28"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03033576",
+    "title": "Mavacamten in Obstructive Hypertrophic Cardiomyopathy",
+    "sponsor": "Bristol-Myers Squibb",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 251,
+    "conditions": [
+      "Hypertrophic Cardiomyopathy"
+    ],
+    "start_date": "2018-11-01",
+    "completion_date": "2020-06-30",
+    "results_date": "2020-08-28",
+    "primary_endpoints": [
+      "Change in peak VO2",
+      "NYHA class improvement"
+    ],
+    "has_results": true,
+    "favorable": true
+  }
+]

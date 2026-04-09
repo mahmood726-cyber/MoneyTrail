@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyTrail: Following the Money in Clinical Research</title>
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: #0a0a1a; color: #e0e0e8;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6; overflow-x: hidden;
+}
+a { color: #ff6b6b; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* layout */
+.mt-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.mt-section {
+    padding: 64px 0; border-bottom: 1px solid rgba(255,107,107,0.1);
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.mt-section.mt-visible { opacity: 1; transform: translateY(0); }
+.mt-section:last-child { border-bottom: none; }
+
+/* typography */
+.mt-stitle { font-size:1.8rem; font-weight:700; color:#ff6b6b; margin-bottom:8px; letter-spacing:-0.02em; }
+.mt-ssub { font-size:1.05rem; color:#8888a0; margin-bottom:32px; }
+.mt-label { font-size:0.85rem; color:#8888a0; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; }
+
+/* hero */
+#mt-hero { padding:100px 0 80px; text-align:center; background:linear-gradient(180deg,#12122a 0%,#0a0a1a 100%); opacity:1; transform:none; }
+#mt-hero-title { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; color:#fff; margin-bottom:12px; letter-spacing:-0.03em; }
+#mt-hero-title span { color:#ff6b6b; }
+#mt-hero-tagline { font-size:1.15rem; color:#aac; max-width:600px; margin:0 auto 48px; }
+.mt-hero-stats { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; }
+.mt-hero-stat { text-align:center; min-width:140px; }
+.mt-hero-stat-value { font-size:2.8rem; font-weight:800; color:#ff6b6b; line-height:1.1; }
+.mt-hero-stat-label { font-size:0.85rem; color:#8888a0; margin-top:4px; text-transform:uppercase; letter-spacing:0.06em; }
+
+/* comparison cards */
+.mt-comparison { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:40px; }
+@media(max-width:768px){ .mt-comparison { grid-template-columns:1fr; } }
+.mt-comp-card { background:#12122a; border-radius:12px; padding:32px; border:1px solid rgba(255,107,107,0.12); text-align:center; }
+.mt-comp-card-title { font-size:1.1rem; color:#aac; margin-bottom:16px; font-weight:600; }
+.mt-comp-rate { font-size:3.5rem; font-weight:800; line-height:1; margin-bottom:8px; }
+.mt-comp-rate.mt-industry { color:#ff6b6b; }
+.mt-comp-rate.mt-academic { color:#4ecdc4; }
+.mt-comp-detail { font-size:0.95rem; color:#8888a0; }
+.mt-rr-banner { background:linear-gradient(135deg,#1a1a35,#12122a); border:1px solid rgba(255,107,107,0.2); border-radius:12px; padding:28px; text-align:center; margin-top:12px; }
+.mt-rr-value { font-size:2.2rem; font-weight:800; color:#ff6b6b; }
+.mt-rr-label { color:#8888a0; font-size:0.95rem; margin-top:4px; }
+.mt-rr-interpret { color:#ccd; font-size:0.9rem; margin-top:12px; font-style:italic; }
+
+/* bars */
+.mt-bar-row { display:flex; align-items:center; margin-bottom:14px; gap:12px; }
+.mt-bar-label { width:130px; font-size:0.9rem; color:#ccd; text-align:right; flex-shrink:0; }
+.mt-bar-track { flex:1; background:#1a1a35; border-radius:6px; height:28px; position:relative; overflow:hidden; }
+.mt-bar-fill { height:100%; border-radius:6px; transition:width 1.2s ease; display:flex; align-items:center; padding-left:10px; font-size:0.8rem; font-weight:700; color:#fff; }
+.mt-bar-fill.mt-red { background:linear-gradient(90deg,#ff6b6b,#ee5a5a); }
+.mt-bar-fill.mt-teal { background:linear-gradient(90deg,#4ecdc4,#3dbdb5); }
+.mt-bar-fill.mt-amber { background:linear-gradient(90deg,#f0a500,#d49400); }
+
+/* sponsor cards */
+.mt-sponsor-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+.mt-sponsor-card { background:#12122a; border-radius:10px; padding:20px; border:1px solid rgba(255,107,107,0.08); transition:transform 0.2s,border-color 0.2s; position:relative; overflow:hidden; }
+.mt-sponsor-card:hover { transform:translateY(-2px); border-color:rgba(255,107,107,0.3); }
+.mt-sponsor-rank { position:absolute; top:10px; right:14px; font-size:0.75rem; color:#666680; font-weight:700; }
+.mt-sponsor-name { font-size:1rem; font-weight:700; color:#e0e0e8; margin-bottom:10px; padding-right:30px; }
+.mt-sponsor-stats { display:flex; gap:20px; }
+.mt-sponsor-stat-val { font-size:1.4rem; font-weight:800; }
+.mt-sponsor-stat-lbl { font-size:0.72rem; color:#8888a0; text-transform:uppercase; letter-spacing:0.05em; }
+.mt-rate-high { color:#ff6b6b; }
+.mt-rate-mid { color:#f0a500; }
+.mt-rate-low { color:#4ecdc4; }
+
+/* softness */
+.mt-softness-cmp { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:32px; }
+@media(max-width:768px){ .mt-softness-cmp { grid-template-columns:1fr; } }
+.mt-gauge { background:#12122a; border-radius:12px; padding:28px; text-align:center; border:1px solid rgba(255,107,107,0.1); }
+.mt-gauge-title { font-size:1rem; color:#aac; margin-bottom:16px; font-weight:600; }
+.mt-gauge-value { font-size:3rem; font-weight:800; line-height:1; margin-bottom:4px; }
+.mt-gauge-sub { font-size:0.85rem; color:#8888a0; }
+.mt-softness-scale { margin-top:24px; background:#12122a; border-radius:12px; padding:24px; border:1px solid rgba(255,107,107,0.1); }
+.mt-scale-bar { height:14px; border-radius:7px; background:linear-gradient(90deg,#4ecdc4 0%,#f0a500 50%,#ff6b6b 100%); position:relative; margin:16px 0 8px; }
+.mt-scale-marker { position:absolute; top:-6px; width:3px; height:26px; background:#fff; border-radius:2px; transform:translateX(-1px); }
+.mt-scale-labels { display:flex; justify-content:space-between; font-size:0.75rem; color:#8888a0; }
+
+/* stock */
+.mt-stock-panel { background:#12122a; border-radius:12px; padding:40px; border:1px solid rgba(255,107,107,0.1); }
+.mt-stock-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:24px; }
+.mt-stock-stat { text-align:center; }
+.mt-stock-stat-val { font-size:1.8rem; font-weight:800; line-height:1.1; }
+.mt-stock-stat-lbl { font-size:0.78rem; color:#8888a0; text-transform:uppercase; margin-top:4px; }
+.mt-stock-empty { text-align:center; min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.mt-stock-empty-icon { font-size:3rem; margin-bottom:16px; opacity:0.5; }
+.mt-stock-empty-msg { font-size:1.1rem; color:#aac; max-width:500px; }
+
+/* canvas wrap */
+.mt-canvas-wrap { background:#12122a; border-radius:12px; padding:24px; border:1px solid rgba(255,107,107,0.1); margin-top:20px; }
+canvas { max-width:100%; display:block; }
+
+/* methodology */
+.mt-method-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+.mt-method-card { background:#12122a; border-radius:10px; padding:24px; border:1px solid rgba(255,107,107,0.08); }
+.mt-method-card h3 { color:#ff6b6b; font-size:1rem; margin-bottom:10px; }
+.mt-method-card p,.mt-method-card li { color:#aac; font-size:0.9rem; line-height:1.6; }
+.mt-method-card ul { padding-left:18px; margin-top:8px; }
+.mt-method-card li { margin-bottom:4px; }
+
+/* footer */
+#mt-footer { padding:40px 0; text-align:center; color:#555570; font-size:0.85rem; border-top:1px solid rgba(255,107,107,0.1); opacity:1; transform:none; }
+#mt-footer span { color:#ff6b6b; }
+
+/* nav */
+#mt-nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(10,10,26,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,107,107,0.1); padding:0 24px; display:flex; align-items:center; height:52px; transition:transform 0.3s; }
+#mt-nav.mt-hidden { transform:translateY(-100%); }
+.mt-nav-brand { font-weight:800; font-size:1rem; color:#ff6b6b; letter-spacing:-0.02em; }
+.mt-nav-links { margin-left:auto; display:flex; gap:20px; }
+.mt-nav-links a { font-size:0.82rem; color:#8888a0; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; transition:color 0.2s; }
+.mt-nav-links a:hover { color:#ff6b6b; text-decoration:none; }
+@media(max-width:768px){ .mt-nav-links { display:none; } }
+
+</style>
+</head>
+<body>
+
+<nav id="mt-nav" class="mt-hidden">
+    <span class="mt-nav-brand">MoneyTrail</span>
+    <div class="mt-nav-links">
+        <a href="#mt-funding">Funding Effect</a>
+        <a href="#mt-sponsors">Sponsors</a>
+        <a href="#mt-endpoints">Endpoints</a>
+        <a href="#mt-stocks">Stocks</a>
+        <a href="#mt-methods">Methods</a>
+    </div>
+</nav>
+
+
+<section id="mt-hero" class="mt-section mt-visible">
+<div class="mt-container">
+    <div id="mt-hero-title"><span>MoneyTrail</span>: Following the Money in Clinical Research</div>
+    <p id="mt-hero-tagline">
+        An empirical investigation of the funding effect in clinical trials &mdash;
+        quantifying how industry sponsorship correlates with favorable outcomes,
+        softer endpoints, and stock market behavior.
+    </p>
+    <div class="mt-hero-stats">
+        <div class="mt-hero-stat">
+            <div class="mt-hero-stat-value">279</div>
+            <div class="mt-hero-stat-label">Trials Analyzed</div>
+        </div>
+        <div class="mt-hero-stat">
+            <div class="mt-hero-stat-value">1.50x</div>
+            <div class="mt-hero-stat-label">Risk Ratio</div>
+        </div>
+        <div class="mt-hero-stat">
+            <div class="mt-hero-stat-value">+5.9</div>
+            <div class="mt-hero-stat-label">Softness Gap</div>
+        </div>
+        <div class="mt-hero-stat">
+            <div class="mt-hero-stat-value">308</div>
+            <div class="mt-hero-stat-label">Stock Events</div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<section id="mt-funding" class="mt-section">
+<div class="mt-container">
+    <h2 class="mt-stitle">The Funding Effect</h2>
+    <p class="mt-ssub">Industry-sponsored trials report favorable outcomes at a substantially higher rate than academic trials on matching conditions.</p>
+    <div class="mt-comparison">
+        <div class="mt-comp-card">
+            <div class="mt-comp-card-title">Industry-Sponsored</div>
+            <div class="mt-comp-rate mt-industry">59.8%</div>
+            <div class="mt-comp-detail">155 of 259 trials favorable</div>
+        </div>
+        <div class="mt-comp-card">
+            <div class="mt-comp-card-title">Academic / Public</div>
+            <div class="mt-comp-rate mt-academic">40.0%</div>
+            <div class="mt-comp-detail">8 of 20 trials favorable</div>
+        </div>
+    </div>
+    <div class="mt-rr-banner">
+        <div class="mt-rr-value">RR = 1.495</div>
+        <div class="mt-rr-label">Risk Ratio (Industry / Academic Favorable Rate)</div>
+        <div class="mt-rr-interpret">
+            Industry trials are <strong>49.5% more likely</strong> to report
+            favorable outcomes. Chi-square p = 0.134
+            (not statistically significant at &alpha; = 0.05).
+        </div>
+    </div>
+    <div class="mt-canvas-wrap" style="margin-top:24px">
+        <div class="mt-label">Favorable Outcome Rate Comparison</div>
+        <div style="margin-top:16px">
+            <div class="mt-bar-row">
+                <div class="mt-bar-label">Industry</div>
+                <div class="mt-bar-track">
+                    <div class="mt-bar-fill mt-red" data-width="59.8" style="width:0%">59.8%</div>
+                </div>
+            </div>
+            <div class="mt-bar-row">
+                <div class="mt-bar-label">Academic</div>
+                <div class="mt-bar-track">
+                    <div class="mt-bar-fill mt-teal" data-width="40.0" style="width:0%">40.0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<section id="mt-sponsors" class="mt-section">
+<div class="mt-container">
+    <h2 class="mt-stitle">Sponsor Leaderboard</h2>
+    <p class="mt-ssub">
+        All 34 sponsors ranked by favorable outcome rate.
+        Color: <span style="color:#ff6b6b">red (high)</span>,
+        <span style="color:#f0a500">amber (mid)</span>,
+        <span style="color:#4ecdc4">teal (low)</span>.
+    </p>
+    <div class="mt-sponsor-grid" id="mt-sponsor-grid"></div>
+</div>
+</section>
+
+
+<section id="mt-endpoints" class="mt-section">
+<div class="mt-container">
+    <h2 class="mt-stitle">Endpoint Softness</h2>
+    <p class="mt-ssub">Industry trials use softer (surrogate/biomarker) endpoints compared to academic trials, which more often select hard clinical endpoints like mortality.</p>
+    <div class="mt-softness-cmp">
+        <div class="mt-gauge">
+            <div class="mt-gauge-title">Industry Mean Softness</div>
+            <div class="mt-gauge-value" style="color:#ff6b6b">54.9</div>
+            <div class="mt-gauge-sub">out of 100 (n = 310)</div>
+        </div>
+        <div class="mt-gauge">
+            <div class="mt-gauge-title">Academic Mean Softness</div>
+            <div class="mt-gauge-value" style="color:#4ecdc4">49.0</div>
+            <div class="mt-gauge-sub">out of 100 (n = 20)</div>
+        </div>
+    </div>
+    <div class="mt-softness-scale">
+        <div class="mt-label">Endpoint Softness Scale (0 = Hard, 100 = Soft Surrogate)</div>
+        <div class="mt-scale-bar">
+            <div class="mt-scale-marker" style="left:49.0%" title="Academic: 49.0"></div>
+            <div class="mt-scale-marker" style="left:54.9%" title="Industry: 54.9"></div>
+        </div>
+        <div class="mt-scale-labels">
+            <span>0 &mdash; Hard (Mortality)</span>
+            <span>50 &mdash; Composite</span>
+            <span>100 &mdash; Soft Surrogate</span>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:24px;justify-content:center;font-size:0.85rem">
+            <span><span style="display:inline-block;width:10px;height:10px;background:#ff6b6b;border-radius:50%;margin-right:4px"></span>Industry (54.9)</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#4ecdc4;border-radius:50%;margin-right:4px"></span>Academic (49.0)</span>
+        </div>
+    </div>
+    <div class="mt-canvas-wrap">
+        <div class="mt-label">Softness Comparison</div>
+        <div style="margin-top:16px">
+            <div class="mt-bar-row">
+                <div class="mt-bar-label">Industry</div>
+                <div class="mt-bar-track">
+                    <div class="mt-bar-fill mt-red" data-width="54.9" style="width:0%">54.9/100</div>
+                </div>
+            </div>
+            <div class="mt-bar-row">
+                <div class="mt-bar-label">Academic</div>
+                <div class="mt-bar-track">
+                    <div class="mt-bar-fill mt-teal" data-width="49.0" style="width:0%">49.0/100</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<section id="mt-stocks" class="mt-section">
+<div class="mt-container">
+    <h2 class="mt-stitle">Stock Event Study</h2>
+    <p class="mt-ssub">Abnormal stock returns around trial result posting dates, testing for information leakage and market response to outcomes.</p>
+    <div class="mt-stock-panel" id="mt-stock-panel"></div>
+</div>
+</section>
+
+
+<section id="mt-methods" class="mt-section">
+<div class="mt-container">
+    <h2 class="mt-stitle">Methodology</h2>
+    <p class="mt-ssub">Transparent methods for reproducibility and scrutiny.</p>
+    <div class="mt-method-grid">
+        <div class="mt-method-card">
+            <h3>Data Sources</h3>
+            <ul>
+                <li>ClinicalTrials.gov API v2 (completed trials with results)</li>
+                <li>Yahoo Finance (daily adjusted close prices, 60-day windows)</li>
+                <li>XLV Health Care ETF as market benchmark</li>
+            </ul>
+        </div>
+        <div class="mt-method-card">
+            <h3>Favorable Outcome Definition</h3>
+            <p>A trial's primary outcome is classified as "favorable" if the primary
+               endpoint shows statistically significant benefit (p &lt; 0.05) for the
+               experimental arm, or the trial explicitly reports meeting its primary
+               endpoint per the statistical analysis plan.</p>
+        </div>
+        <div class="mt-method-card">
+            <h3>Endpoint Softness Index</h3>
+            <p>Endpoints classified on a 0&ndash;100 scale:
+               Hard (0&ndash;20): mortality, MI, stroke, OS.
+               Clinical (20&ndash;40): hospitalization, symptoms.
+               Composite (40&ndash;60): MACE, event-free survival.
+               Surrogate (60&ndash;80): HbA1c, LDL, ORR.
+               Soft (80&ndash;100): QoL, PROs.</p>
+        </div>
+        <div class="mt-method-card">
+            <h3>Event Study (Market Model)</h3>
+            <p>For each trial result event: estimation window [-60, -31] days for market model
+               (R_stock = &alpha; + &beta; &times; R_benchmark). Abnormal return AR_t = R_stock_t &minus; predicted.
+               CAR[-5,+5] = &sum;AR_t. Pre-posting CAR[-5,-1] tests for information leakage.</p>
+        </div>
+        <div class="mt-method-card">
+            <h3>Limitations</h3>
+            <ul>
+                <li>CT.gov results data is incomplete</li>
+                <li>Results posting date may lag actual announcement</li>
+                <li>Stock prices reflect all news, not just trial results</li>
+                <li>Association, not causation</li>
+                <li>Private companies excluded from stock analysis</li>
+                <li>Survivorship bias in registered/completed trials</li>
+            </ul>
+        </div>
+        <div class="mt-method-card">
+            <h3>Reproducibility</h3>
+            <ul>
+                <li>Full pipeline: collect &rarr; analyze &rarr; dashboard</li>
+                <li>Python stdlib only (no external dependencies)</li>
+                <li>All data cached locally for re-analysis</li>
+                <li>Source code + analysis scripts available</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<section id="mt-footer">
+<div class="mt-container">
+    <p><span>MoneyTrail</span> &mdash; Following the money in clinical research</p>
+    <p style="margin-top:6px">Built with <span>Claude Code</span> + ClinicalTrials.gov API</p>
+    <p style="margin-top:4px;font-size:0.78rem;color:#444460">
+        279 trials &bull; 34 sponsors &bull; 308 stock events &bull;
+        Data from ClinicalTrials.gov + Yahoo Finance
+    </p>
+</div>
+</section>
+
+<script>
+var MT_BIAS={"industry_n":259,"industry_favorable":155,"industry_rate":59.8,"academic_n":20,"academic_favorable":8,"academic_rate":40.0,"risk_ratio":1.495,"chi_square":{"chi2":2.249,"p_value":0.133721},"per_sponsor":[{"name":"UMC Utrecht","total":1,"favorable":1,"rate":100.0},{"name":"Beth Israel Deaconess Medical Center","total":1,"favorable":1,"rate":100.0},{"name":"Memorial Sloan Kettering Cancer Center","total":1,"favorable":1,"rate":100.0},{"name":"Chiang Mai University","total":1,"favorable":1,"rate":100.0},{"name":"University of Ulm","total":1,"favorable":1,"rate":100.0},{"name":"Steno Diabetes Center Copenhagen","total":1,"favorable":1,"rate":100.0},{"name":"Jing Luo","total":1,"favorable":1,"rate":100.0},{"name":"Taichung Veterans General Hospital","total":1,"favorable":1,"rate":100.0},{"name":"Novo Nordisk","total":12,"favorable":8,"rate":66.7},{"name":"AbbVie","total":17,"favorable":11,"rate":64.7},{"name":"Bristol-Myers Squibb","total":17,"favorable":11,"rate":64.7},{"name":"Amgen","total":14,"favorable":9,"rate":64.3},{"name":"Sanofi","total":16,"favorable":10,"rate":62.5},{"name":"Pfizer","total":21,"favorable":13,"rate":61.9},{"name":"Gilead","total":13,"favorable":8,"rate":61.5},{"name":"AstraZeneca","total":22,"favorable":13,"rate":59.1},{"name":"GSK","total":17,"favorable":10,"rate":58.8},{"name":"Johnson & Johnson","total":21,"favorable":12,"rate":57.1},{"name":"Merck","total":21,"favorable":12,"rate":57.1},{"name":"Novartis","total":23,"favorable":13,"rate":56.5},{"name":"Eli Lilly","total":23,"favorable":13,"rate":56.5},{"name":"Roche","total":22,"favorable":12,"rate":54.5},{"name":"University Hospital, Linkoeping","total":1,"favorable":0,"rate":0.0},{"name":"University of Sao Paulo General Hospital","total":1,"favorable":0,"rate":0.0},{"name":"University at Buffalo","total":1,"favorable":0,"rate":0.0},{"name":"Cambridge University Hospitals NHS Foundation Trust","total":1,"favorable":0,"rate":0.0},{"name":"Fudan University","total":1,"favorable":0,"rate":0.0},{"name":"St George Hospital, Australia","total":1,"favorable":0,"rate":0.0},{"name":"University of Illinois at Chicago","total":1,"favorable":0,"rate":0.0},{"name":"Nanjing PLA General Hospital","total":1,"favorable":0,"rate":0.0},{"name":"London Health Sciences Centre","total":1,"favorable":0,"rate":0.0},{"name":"Hospital General Universitario Gregorio Maranon","total":1,"favorable":0,"rate":0.0},{"name":"Ottawa Heart Institute Research Corporation","total":1,"favorable":0,"rate":0.0},{"name":"NRG Oncology","total":1,"favorable":0,"rate":0.0}]};
+var MT_ENDPOINTS={"industry_mean_softness":54.9,"academic_mean_softness":49.0,"industry_n":310,"academic_n":20};
+var MT_STOCKS={"events":[{"car_full":-0.0011146166715779744,"car_pre":0.013431111258281087,"car_post":-0.01454572792985906,"n_days":11,"alpha":-0.000353,"beta":0.7124,"nct_id":"NCT01212991","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2014-06-15"},{"car_full":0.002080580189939233,"car_pre":-0.003564047417868475,"car_post":0.005644627607807708,"n_days":11,"alpha":-0.000799,"beta":0.6449,"nct_id":"NCT01639001","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2016-03-10"},{"car_full":0.022081675580893113,"car_pre":0.022850055742194703,"car_post":-0.0007683801613015927,"n_days":11,"alpha":0.000911,"beta":1.2214,"nct_id":"NCT00230776","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2008-09-20"},{"car_full":-0.009674074422599929,"car_pre":0.0019650407438163413,"car_post":-0.01163911516641627,"n_days":11,"alpha":0.002796,"beta":0.7812,"nct_id":"NCT01519089","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2015-04-01"},{"car_full":0.058124806836246545,"car_pre":0.03561897503204211,"car_post":0.022505831804204436,"n_days":11,"alpha":-0.00205,"beta":0.7394,"nct_id":"NCT00625547","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2006-12-15"},{"car_full":0.005816610498353555,"car_pre":0.0008740166222919816,"car_post":0.0049425938760615734,"n_days":11,"alpha":-0.001852,"beta":1.084,"nct_id":"NCT01352845","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2016-01-20"},{"car_full":-0.040273087933049484,"car_pre":0.0006075120310680571,"car_post":-0.04088059996411754,"n_days":11,"alpha":-0.000283,"beta":0.8554,"nct_id":"NCT01968980","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2016-11-01"},{"car_full":-0.00030390001242653914,"car_pre":-0.01635659857201188,"car_post":0.016052698559585337,"n_days":11,"alpha":-0.000545,"beta":1.0475,"nct_id":"NCT02458287","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2016-10-20"},{"car_full":-0.04235918390041657,"car_pre":-0.015377985986087079,"car_post":-0.026981197914329492,"n_days":11,"alpha":0.000788,"beta":1.1287,"nct_id":"NCT00150410","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2006-06-15"},{"car_full":0.029013155455090027,"car_pre":0.025915857863830823,"car_post":0.0030972975912592,"n_days":11,"alpha":-3.1e-05,"beta":1.3887,"nct_id":"NCT00163111","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2003-08-01"},{"car_full":0.018199424397083407,"car_pre":0.019862375915432988,"car_post":-0.001662951518349583,"n_days":11,"alpha":-0.000394,"beta":1.0242,"nct_id":"NCT00572559","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2007-05-15"},{"car_full":-0.028210342144755606,"car_pre":-0.03081239446716804,"car_post":0.002602052322412436,"n_days":11,"alpha":-0.00174,"beta":1.2978,"nct_id":"NCT00247962","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2009-06-01"},{"car_full":0.030439194356981218,"car_pre":0.019531996610681425,"car_post":0.010907197746299797,"n_days":11,"alpha":-0.002585,"beta":1.154,"nct_id":"NCT00445679","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2010-04-15"},{"car_full":-0.009681101959118879,"car_pre":-0.006349044102879132,"car_post":-0.003332057856239747,"n_days":11,"alpha":-0.000238,"beta":0.783,"nct_id":"NCT01262677","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2013-09-01"},{"car_full":0.013515500723016237,"car_pre":0.006474678432313922,"car_post":0.007040822290702315,"n_days":11,"alpha":0.000982,"beta":0.9165,"nct_id":"NCT01056289","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2012-05-15"},{"car_full":-0.015914960854584798,"car_pre":0.0005990942240233638,"car_post":-0.01651405507860816,"n_days":11,"alpha":0.000506,"beta":1.5703,"nct_id":"NCT00220376","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2008-11-01"},{"car_full":-0.028210342144755606,"car_pre":-0.03081239446716804,"car_post":0.002602052322412436,"n_days":11,"alpha":-0.00174,"beta":1.2978,"nct_id":"NCT00346034","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2009-06-01"},{"car_full":0.014001646090915518,"car_pre":0.012573697095012337,"car_post":0.0014279489959031803,"n_days":11,"alpha":-0.000566,"beta":1.1878,"nct_id":"NCT00079976","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2006-09-01"},{"car_full":-0.07918183202176869,"car_pre":-0.05995037340916593,"car_post":-0.019231458612602743,"n_days":11,"alpha":0.001054,"beta":1.2414,"nct_id":"NCT00035269","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2005-07-01"},{"car_full":0.015412412450156392,"car_pre":0.016828125793603165,"car_post":-0.0014157133434467735,"n_days":11,"alpha":0.000464,"beta":0.9653,"nct_id":"NCT00962741","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2012-12-01"},{"car_full":0.02209299443518508,"car_pre":0.033113697506676844,"car_post":-0.01102070307149176,"n_days":11,"alpha":-0.000852,"beta":1.1068,"nct_id":"NCT01193582","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2013-06-15"},{"car_full":0.045372876194681104,"car_pre":0.01946276969782846,"car_post":0.025910106496852648,"n_days":11,"alpha":-0.002943,"beta":1.0015,"nct_id":"NCT05518123","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2025-06-01"},{"car_full":-0.002714153161202227,"car_pre":-0.002696715686560185,"car_post":-1.743747464204087e-05,"n_days":11,"alpha":-0.00167,"beta":0.8748,"nct_id":"NCT00143169","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2007-09-15"},{"car_full":-0.0533797605803232,"car_pre":-0.04613426688700543,"car_post":-0.007245493693317768,"n_days":11,"alpha":0.000797,"beta":1.6232,"nct_id":"NCT00868296","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2009-07-01"},{"car_full":0.03958242065272534,"car_pre":0.013475008566929455,"car_post":0.02610741208579588,"n_days":11,"alpha":-0.001022,"beta":0.9368,"nct_id":"NCT01371708","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2017-08-01"},{"car_full":-0.025318540994507976,"car_pre":-0.013852611061228336,"car_post":-0.011465929933279639,"n_days":11,"alpha":-0.000121,"beta":0.7088,"nct_id":"NCT02135029","sponsor":"Pfizer","ticker":"PFE","favorable":false,"results_date":"2016-09-15"},{"car_full":-0.023058311767590725,"car_pre":-0.018428042602155248,"car_post":-0.004630269165435478,"n_days":11,"alpha":0.000506,"beta":0.8135,"nct_id":"NCT01473407","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2015-05-01"},{"car_full":0.037842326091221845,"car_pre":0.03759414643156635,"car_post":0.0002481796596554989,"n_days":11,"alpha":0.000237,"beta":0.7809,"nct_id":"NCT00412113","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2009-10-15"},{"car_full":-0.009070020371725284,"car_pre":-0.003927519417300374,"car_post":-0.00514250095442491,"n_days":11,"alpha":-0.000805,"beta":1.405,"nct_id":"NCT00645320","sponsor":"Pfizer","ticker":"PFE","favorable":null,"results_date":"2007-04-01"},{"car_full":-0.022091072711615898,"car_pre":-0.0203757407868193,"car_post":-0.0017153319247965974,"n_days":11,"alpha":-0.002524,"beta":0.9339,"nct_id":"NCT06473519","sponsor":"Pfizer","ticker":"PFE","favorable":true,"results_date":"2025-01-15"},{"car_full":0.007548091206553529,"car_pre":-0.01401988006684837,"car_post":0.021567971273401897,"n_days":11,"alpha":-0.000699,"beta":0.7022,"nct_id":"NCT01846507","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2017-09-15"},{"car_full":0.03570687811895852,"car_pre":0.023292888243221642,"car_post":0.012413989875736876,"n_days":11,"alpha":-0.00031,"beta":0.0581,"nct_id":"NCT02420691","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2018-06-20"},{"car_full":-0.07803193406231801,"car_pre":-0.06374616339956558,"car_post":-0.014285770662752433,"n_days":11,"alpha":0.001209,"beta":0.3531,"nct_id":"NCT01903993","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2017-06-05"},{"car_full":0.0075289797821478915,"car_pre":0.0006540759222750138,"car_post":0.006874903859872878,"n_days":11,"alpha":-9.1e-05,"beta":0.1545,"nct_id":"NCT01685762","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2016-01-28"},{"car_full":0.01560879092335966,"car_pre":-0.01870965359023903,"car_post":0.034318444513598695,"n_days":11,"alpha":0.001255,"beta":0.2248,"nct_id":"NCT02008227","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2019-05-15"},{"car_full":-0.036865322905848805,"car_pre":-0.041055520232198495,"car_post":0.0041901973263496935,"n_days":11,"alpha":0.002851,"beta":0.0412,"nct_id":"NCT01120184","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2018-02-10"},{"car_full":0.04066018612492653,"car_pre":0.03616621925118531,"car_post":0.0044939668737412255,"n_days":11,"alpha":7.5e-05,"beta":0.6162,"nct_id":"NCT01633970","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2016-06-01"},{"car_full":-0.06448105249174062,"car_pre":-0.06197118273105525,"car_post":-0.002509869760685359,"n_days":11,"alpha":0.000977,"beta":0.3606,"nct_id":"NCT01039389","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2017-06-06"},{"car_full":-0.02804684973641528,"car_pre":0.0018299717460591872,"car_post":-0.029876821482474468,"n_days":11,"alpha":0.000276,"beta":-0.0458,"nct_id":"NCT01759602","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2018-03-15"},{"car_full":-0.005264875094579974,"car_pre":0.023973371959973587,"car_post":-0.029238247054553558,"n_days":11,"alpha":0.002041,"beta":0.7839,"nct_id":"NCT02763566","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2019-01-10"},{"car_full":-0.05297507671871165,"car_pre":-0.011483765603207026,"car_post":-0.04149131111550462,"n_days":11,"alpha":0.001286,"beta":0.9755,"nct_id":"NCT01972711","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2017-06-15"},{"car_full":0.02932453380983635,"car_pre":-0.009156511007734295,"car_post":0.03848104481757064,"n_days":11,"alpha":-0.000713,"beta":0.8002,"nct_id":"NCT01583530","sponsor":"Roche","ticker":"RHHBY","favorable":null,"results_date":"2016-04-01"},{"car_full":-0.0038882013096137175,"car_pre":-0.00031025557040667215,"car_post":-0.0035779457392070453,"n_days":11,"alpha":2e-06,"beta":0.9846,"nct_id":"NCT02031458","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2016-08-01"},{"car_full":-0.02538364094283268,"car_pre":-0.007643650571896308,"car_post":-0.01773999037093637,"n_days":11,"alpha":0.000656,"beta":1.1948,"nct_id":"NCT01966380","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2016-10-18"},{"car_full":0.05704441545184939,"car_pre":0.04181674050187431,"car_post":0.015227674949975074,"n_days":11,"alpha":-0.000767,"beta":0.5998,"nct_id":"NCT00324207","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2011-05-01"},{"car_full":0.06554098797144232,"car_pre":0.042389879364077634,"car_post":0.023151108607364686,"n_days":11,"alpha":-0.000368,"beta":0.6222,"nct_id":"NCT02684006","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2020-06-15"},{"car_full":0.019481085893040734,"car_pre":0.018537712402912753,"car_post":0.0009433734901279816,"n_days":11,"alpha":-0.001872,"beta":0.8788,"nct_id":"NCT03125902","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2021-04-10"},{"car_full":0.027403622616813818,"car_pre":0.0022967608458033008,"car_post":0.025106861771010517,"n_days":11,"alpha":-0.001339,"beta":0.4449,"nct_id":"NCT03281369","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2020-12-01"},{"car_full":0.02442724908378128,"car_pre":0.00936046707718917,"car_post":0.015066782006592111,"n_days":11,"alpha":0.00095,"beta":0.2436,"nct_id":"NCT02564263","sponsor":"Roche","ticker":"RHHBY","favorable":null,"results_date":"2020-01-15"},{"car_full":-0.033051994512876895,"car_pre":-0.005750486358329771,"car_post":-0.027301508154547127,"n_days":11,"alpha":7e-05,"beta":0.2251,"nct_id":"NCT01691898","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2016-02-01"},{"car_full":-0.010595692572570644,"car_pre":0.025947394479776415,"car_post":-0.03654308705234706,"n_days":11,"alpha":-0.001523,"beta":0.9358,"nct_id":"NCT04177108","sponsor":"Roche","ticker":"RHHBY","favorable":false,"results_date":"2024-03-15"},{"car_full":0.03826533325162767,"car_pre":0.0007712175017034854,"car_post":0.03749411574992418,"n_days":11,"alpha":-0.000871,"beta":0.7039,"nct_id":"NCT02492568","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2022-04-01"},{"car_full":-0.016219464660748154,"car_pre":-0.019547209126805593,"car_post":0.003327744466057443,"n_days":11,"alpha":-0.001255,"beta":0.4082,"nct_id":"NCT01642004","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2015-11-02"},{"car_full":0.02028988225121873,"car_pre":0.03541099125028282,"car_post":-0.015121108999064088,"n_days":11,"alpha":-0.002451,"beta":1.0772,"nct_id":"NCT02350530","sponsor":"Roche","ticker":"RHHBY","favorable":null,"results_date":"2021-06-15"},{"car_full":0.02563468371099062,"car_pre":0.004077916353995143,"car_post":0.021556767356995472,"n_days":11,"alpha":-0.00259,"beta":1.1022,"nct_id":"NCT02188940","sponsor":"Roche","ticker":"RHHBY","favorable":true,"results_date":"2016-09-15"},{"car_full":-0.005371547641925295,"car_pre":-0.024859944439182626,"car_post":0.019488396797257338,"n_days":11,"alpha":0.000811,"beta":1.2532,"nct_id":"NCT02161562","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2017-06-15"},{"car_full":0.009726289539848259,"car_pre":0.017155397982694578,"car_post":-0.007429108442846319,"n_days":11,"alpha":-0.000253,"beta":0.6251,"nct_id":"NCT02180217","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2019-04-01"},{"car_full":0.020902803137141948,"car_pre":0.004478614048322135,"car_post":0.016424189088819815,"n_days":11,"alpha":-0.000188,"beta":0.4596,"nct_id":"NCT00414440","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2014-08-15"},{"car_full":0.02028959664723618,"car_pre":0.003018812232146671,"car_post":0.017270784415089512,"n_days":11,"alpha":-0.001965,"beta":0.4287,"nct_id":"NCT03386474","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2019-11-01"},{"car_full":0.005216646136582268,"car_pre":0.008996969026780694,"car_post":-0.003780322890198428,"n_days":11,"alpha":0.000231,"beta":0.0955,"nct_id":"NCT00615459","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2010-03-15"},{"car_full":-0.002424785675282544,"car_pre":0.0026301006160215704,"car_post":-0.005054886291304114,"n_days":11,"alpha":-0.001449,"beta":0.8211,"nct_id":"NCT01005901","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2012-04-01"},{"car_full":0.006257740014033822,"car_pre":-0.01906925721363531,"car_post":0.02532699722766913,"n_days":11,"alpha":-0.000673,"beta":0.518,"nct_id":"NCT01120691","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2013-09-15"},{"car_full":-0.028334556466078433,"car_pre":-0.04566737621177342,"car_post":0.017332819745694984,"n_days":11,"alpha":0.000769,"beta":0.6484,"nct_id":"NCT02696031","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2020-03-15"},{"car_full":-0.034348347729090345,"car_pre":-0.01706596990099742,"car_post":-0.01728237782809293,"n_days":11,"alpha":0.002046,"beta":1.0093,"nct_id":"NCT02329223","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2016-08-15"},{"car_full":0.014819695370615131,"car_pre":0.0027689265235130173,"car_post":0.012050768847102116,"n_days":11,"alpha":-0.000393,"beta":0.4669,"nct_id":"NCT00760266","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2010-06-01"},{"car_full":-0.030102044829910947,"car_pre":-0.0007991632348492862,"car_post":-0.02930288159506165,"n_days":11,"alpha":-0.000143,"beta":0.6739,"nct_id":"NCT00865020","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2011-09-01"},{"car_full":-0.05154595596719425,"car_pre":-0.05058365452463009,"car_post":-0.000962301442564146,"n_days":11,"alpha":0.001696,"beta":0.7722,"nct_id":"NCT00841672","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2010-12-01"},{"car_full":-0.009008652194797658,"car_pre":0.01335933066609837,"car_post":-0.02236798286089603,"n_days":11,"alpha":0.003643,"beta":1.1111,"nct_id":"NCT00777946","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2010-08-15"},{"car_full":-0.02859145284954915,"car_pre":-0.016955789810393834,"car_post":-0.011635663039155322,"n_days":11,"alpha":0.000299,"beta":0.4833,"nct_id":"NCT00171353","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2007-01-15"},{"car_full":-0.03822624166172982,"car_pre":-0.022937176995011525,"car_post":-0.015289064666718286,"n_days":11,"alpha":0.001175,"beta":0.5244,"nct_id":"NCT00666536","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2010-04-01"},{"car_full":-0.01668322615730844,"car_pre":-0.05738898695883752,"car_post":0.04070576080152908,"n_days":11,"alpha":0.000573,"beta":0.6042,"nct_id":"NCT01151410","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2016-06-15"},{"car_full":0.01483698547165773,"car_pre":0.0002986124830879717,"car_post":0.014538372988569762,"n_days":11,"alpha":0.001786,"beta":0.2826,"nct_id":"NCT02913261","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2020-02-01"},{"car_full":-0.05747290340037126,"car_pre":-0.01071565754524716,"car_post":-0.046757245855124106,"n_days":11,"alpha":0.002824,"beta":0.5457,"nct_id":"NCT00117754","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2008-09-01"},{"car_full":-0.021723791333819218,"car_pre":-0.01799411480074646,"car_post":-0.0037296765330727573,"n_days":11,"alpha":0.000506,"beta":0.5969,"nct_id":"NCT00391976","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2009-06-01"},{"car_full":0.0307995924140667,"car_pre":0.03157992050609889,"car_post":-0.0007803280920321877,"n_days":11,"alpha":-0.006653,"beta":0.4265,"nct_id":"NCT00306787","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2009-04-15"},{"car_full":0.05082652886115097,"car_pre":0.048334329649221734,"car_post":0.0024921992119292385,"n_days":11,"alpha":-0.000581,"beta":0.6184,"nct_id":"NCT00320710","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2014-09-01"},{"car_full":0.024919838013747433,"car_pre":0.0020026961419014142,"car_post":0.022917141871846018,"n_days":11,"alpha":0.000572,"beta":0.8717,"nct_id":"NCT00446524","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2010-01-15"},{"car_full":0.042182439893663534,"car_pre":0.025092657385283053,"car_post":0.01708978250838048,"n_days":11,"alpha":-0.001561,"beta":0.4585,"nct_id":"NCT00035997","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2005-06-01"},{"car_full":0.04006679004762249,"car_pre":0.01603448981521359,"car_post":0.02403230023240889,"n_days":11,"alpha":-0.001662,"beta":-0.2258,"nct_id":"NCT00369278","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2010-03-01"},{"car_full":-0.02563889422946244,"car_pre":-0.01921737074616333,"car_post":-0.006421523483299113,"n_days":11,"alpha":0.000789,"beta":0.3489,"nct_id":"NCT00238992","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2006-12-01"},{"car_full":-0.03007048746494812,"car_pre":-0.002096065507684623,"car_post":-0.027974421957263497,"n_days":11,"alpha":0.000221,"beta":0.8051,"nct_id":"NCT02763046","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2020-06-01"},{"car_full":0.049591184676806975,"car_pre":0.011684331408046731,"car_post":0.03790685326876025,"n_days":11,"alpha":-0.003253,"beta":0.9921,"nct_id":"NCT04278417","sponsor":"Novartis","ticker":"NVS","favorable":false,"results_date":"2024-04-01"},{"car_full":0.06459604631417659,"car_pre":0.06978794638355804,"car_post":-0.005191900069381441,"n_days":11,"alpha":-0.002004,"beta":0.5191,"nct_id":"NCT00242554","sponsor":"Novartis","ticker":"NVS","favorable":null,"results_date":"2008-11-01"},{"car_full":0.004658436825527399,"car_pre":0.00744286338587447,"car_post":-0.0027844265603470704,"n_days":11,"alpha":-0.000726,"beta":0.9722,"nct_id":"NCT00902304","sponsor":"Novartis","ticker":"NVS","favorable":true,"results_date":"2012-11-15"},{"car_full":-0.010651508753292138,"car_pre":-0.02290852870472684,"car_post":0.012257019951434701,"n_days":11,"alpha":0.000172,"beta":0.7156,"nct_id":"NCT02213171","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2017-09-28"},{"car_full":-0.004832420647715897,"car_pre":0.0014765490864425326,"car_post":-0.00630896973415843,"n_days":11,"alpha":0.001415,"beta":0.2068,"nct_id":"NCT01609764","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2016-06-15"},{"car_full":0.02588371772575228,"car_pre":0.0133548737787174,"car_post":0.012528843947034882,"n_days":11,"alpha":-0.000446,"beta":0.3481,"nct_id":"NCT02477696","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2022-04-01"},{"car_full":0.003913037737825741,"car_pre":-0.040755444058932395,"car_post":0.044668481796758135,"n_days":11,"alpha":-8.7e-05,"beta":0.2628,"nct_id":"NCT02035163","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2019-05-31"},{"car_full":-0.036042195093293164,"car_pre":-0.013559331910076262,"car_post":-0.0224828631832169,"n_days":11,"alpha":-3.1e-05,"beta":0.8044,"nct_id":"NCT01165125","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2014-01-15"},{"car_full":0.022191824848384622,"car_pre":0.020070340134087036,"car_post":0.0021214847142975897,"n_days":11,"alpha":-0.001131,"beta":1.1477,"nct_id":"NCT01596751","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2017-06-12"},{"car_full":0.00398488827962467,"car_pre":0.013586223297273506,"car_post":-0.009601335017648836,"n_days":11,"alpha":-0.000612,"beta":0.8289,"nct_id":"NCT01578629","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2017-09-15"},{"car_full":0.04878744726322446,"car_pre":0.042901128099447995,"car_post":0.005886319163776465,"n_days":11,"alpha":-0.00076,"beta":0.6169,"nct_id":"NCT01804686","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2016-11-01"},{"car_full":-0.04249394097498218,"car_pre":-0.012706538158052663,"car_post":-0.02978740281692952,"n_days":11,"alpha":-0.001041,"beta":0.6786,"nct_id":"NCT00651261","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2010-07-15"},{"car_full":-0.02382405701806662,"car_pre":-0.010177729174431022,"car_post":-0.013646327843635599,"n_days":11,"alpha":0.001406,"beta":0.6828,"nct_id":"NCT02140255","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2022-02-17"},{"car_full":0.020541545221819488,"car_pre":0.005225303725080268,"car_post":0.015316241496739215,"n_days":11,"alpha":6.9e-05,"beta":0.5346,"nct_id":"NCT00927576","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2013-02-01"},{"car_full":-0.009731579055833795,"car_pre":0.005817422076555646,"car_post":-0.01554900113238944,"n_days":11,"alpha":0.001385,"beta":0.714,"nct_id":"NCT02187588","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":null,"results_date":"2018-09-15"},{"car_full":0.0006115068798545707,"car_pre":-0.01642019833021937,"car_post":0.017031705210073946,"n_days":11,"alpha":0.000905,"beta":0.7394,"nct_id":"NCT01578369","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2017-07-13"},{"car_full":-0.06055927836836749,"car_pre":-0.042121691753436816,"car_post":-0.018437586614930675,"n_days":11,"alpha":0.000327,"beta":0.6954,"nct_id":"NCT03268135","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":null,"results_date":"2023-01-15"},{"car_full":-0.03742375718941401,"car_pre":-0.02713798362336711,"car_post":-0.0102857735660469,"n_days":11,"alpha":0.001864,"beta":0.5135,"nct_id":"NCT01695343","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2016-01-06"},{"car_full":0.01764161554740216,"car_pre":0.007468654897039034,"car_post":0.010172960650363128,"n_days":11,"alpha":-0.000447,"beta":1.1242,"nct_id":"NCT02076594","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2017-06-05"},{"car_full":0.04374752581904365,"car_pre":0.023010739543471173,"car_post":0.020736786275572468,"n_days":11,"alpha":-0.002146,"beta":1.0859,"nct_id":"NCT03061838","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2019-09-15"},{"car_full":-0.029133639324119838,"car_pre":-0.04360354333890106,"car_post":0.01446990401478123,"n_days":11,"alpha":-8.6e-05,"beta":0.5174,"nct_id":"NCT02497781","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2018-02-08"},{"car_full":0.013341257098362274,"car_pre":7.652649437962095e-06,"car_post":0.013333604448924312,"n_days":11,"alpha":0.000381,"beta":0.3473,"nct_id":"NCT00136629","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":null,"results_date":"2008-07-01"},{"car_full":0.02133205153643482,"car_pre":0.006911327574654277,"car_post":0.014420723961780544,"n_days":11,"alpha":0.000463,"beta":0.6926,"nct_id":"NCT01087307","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2011-08-10"},{"car_full":-0.0030710086192146362,"car_pre":-0.00306731351588147,"car_post":-3.6951033331664163e-06,"n_days":11,"alpha":-0.000343,"beta":0.7742,"nct_id":"NCT03138681","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2011-11-01"},{"car_full":0.0687930750940666,"car_pre":0.02459471892754466,"car_post":0.04419835616652194,"n_days":11,"alpha":-0.001636,"beta":0.9841,"nct_id":"NCT02281318","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":true,"results_date":"2019-03-01"},{"car_full":-0.03063668504061058,"car_pre":-0.013881585250339019,"car_post":-0.016755099790271562,"n_days":11,"alpha":0.001865,"beta":0.5452,"nct_id":"NCT01423253","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":null,"results_date":"2016-04-01"},{"car_full":-0.015809181972776226,"car_pre":-0.0035135014858092752,"car_post":-0.012295680486966951,"n_days":11,"alpha":0.000452,"beta":0.6281,"nct_id":"NCT00787553","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2010-01-15"},{"car_full":-0.058341264882478885,"car_pre":-0.017542163287678148,"car_post":-0.04079910159480074,"n_days":11,"alpha":0.000385,"beta":0.5748,"nct_id":"NCT02046720","sponsor":"Johnson & Johnson","ticker":"JNJ","favorable":false,"results_date":"2024-11-01"},{"car_full":0.13213438862718604,"car_pre":0.08955658827663657,"car_post":0.04257780035054946,"n_days":11,"alpha":-0.002875,"beta":0.7314,"nct_id":"NCT02362594","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2018-04-16"},{"car_full":-0.016438522837818995,"car_pre":-0.0072402689783006725,"car_post":-0.009198253859518325,"n_days":11,"alpha":-0.00136,"beta":1.1563,"nct_id":"NCT02142738","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2017-02-17"},{"car_full":0.0013539914798883727,"car_pre":-0.012284615103002838,"car_post":0.013638606582891209,"n_days":11,"alpha":0.001547,"beta":0.8552,"nct_id":"NCT02564002","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2019-02-16"},{"car_full":-0.0175972033790725,"car_pre":0.004275580376457864,"car_post":-0.021872783755530367,"n_days":11,"alpha":-0.001357,"beta":0.8255,"nct_id":"NCT03036488","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2021-07-15"},{"car_full":-0.012426753177013562,"car_pre":-0.01818366160605692,"car_post":0.00575690842904336,"n_days":11,"alpha":0.001611,"beta":1.0256,"nct_id":"NCT02358031","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2018-10-01"},{"car_full":-0.019531080830496077,"car_pre":-0.004062164603361569,"car_post":-0.015468916227134508,"n_days":11,"alpha":2.4e-05,"beta":0.7349,"nct_id":"NCT01245842","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2014-11-17"},{"car_full":-0.012447370965194535,"car_pre":-0.02147280144579856,"car_post":0.009025430480604028,"n_days":11,"alpha":0.003147,"beta":1.5288,"nct_id":"NCT00322452","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2009-02-15"},{"car_full":-0.003323732512906635,"car_pre":-0.028267363476190282,"car_post":0.024943630963283645,"n_days":11,"alpha":-0.002659,"beta":0.9887,"nct_id":"NCT02853305","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2020-06-15"},{"car_full":-0.04874049933494653,"car_pre":-0.021573371502731482,"car_post":-0.02716712783221505,"n_days":11,"alpha":-0.00026,"beta":0.8035,"nct_id":"NCT01813032","sponsor":"Merck","ticker":"MRK","favorable":null,"results_date":"2015-06-08"},{"car_full":0.03611808480123781,"car_pre":0.01678598748321923,"car_post":0.019332097318018576,"n_days":11,"alpha":-0.002619,"beta":0.7415,"nct_id":"NCT02302807","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2020-12-01"},{"car_full":0.022136227921728285,"car_pre":0.02030516884796043,"car_post":0.0018310590737678576,"n_days":11,"alpha":-5.6e-05,"beta":0.5428,"nct_id":"NCT01719380","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2019-05-24"},{"car_full":-0.045812337318222644,"car_pre":-0.03605182902738714,"car_post":-0.009760508290835499,"n_days":11,"alpha":-0.001917,"beta":1.2135,"nct_id":"NCT01585766","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2013-02-01"},{"car_full":-0.06953665463462086,"car_pre":-0.028627822073947158,"car_post":-0.040908832560673694,"n_days":11,"alpha":0.000448,"beta":0.8998,"nct_id":"NCT03189719","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2020-09-28"},{"car_full":-0.11953082133091875,"car_pre":-0.1304055437661549,"car_post":0.010874722435236153,"n_days":11,"alpha":0.000432,"beta":0.9712,"nct_id":"NCT00090233","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2008-07-24"},{"car_full":-0.03083795404353974,"car_pre":-0.0353872839242169,"car_post":0.004549329880677163,"n_days":11,"alpha":0.000268,"beta":0.7845,"nct_id":"NCT01908426","sponsor":"Merck","ticker":"MRK","favorable":null,"results_date":"2021-06-01"},{"car_full":0.030513000491269582,"car_pre":0.011529612859029034,"car_post":0.018983387632240556,"n_days":11,"alpha":0.001957,"beta":1.2834,"nct_id":"NCT04523246","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2023-10-21"},{"car_full":-0.027442060772963302,"car_pre":-0.018394368582711942,"car_post":-0.00904769219025136,"n_days":11,"alpha":0.001737,"beta":1.2718,"nct_id":"NCT01032915","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2012-09-20"},{"car_full":0.08689900657716321,"car_pre":0.05367938528788737,"car_post":0.033219621289275844,"n_days":11,"alpha":-0.000156,"beta":0.9747,"nct_id":"NCT00140673","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2008-12-01"},{"car_full":0.008018838863892206,"car_pre":0.007269941885808632,"car_post":0.0007488969780835731,"n_days":11,"alpha":0.002478,"beta":1.2822,"nct_id":"NCT02252263","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2016-10-09"},{"car_full":-0.04191357217601355,"car_pre":0.03163674936350493,"car_post":-0.07355032153951849,"n_days":11,"alpha":0.000168,"beta":0.7467,"nct_id":"NCT01141712","sponsor":"Merck","ticker":"MRK","favorable":null,"results_date":"2014-05-01"},{"car_full":-0.012426753177013562,"car_pre":-0.01818366160605692,"car_post":0.00575690842904336,"n_days":11,"alpha":0.001611,"beta":1.0256,"nct_id":"NCT02555657","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2018-10-01"},{"car_full":-0.0027303597564706213,"car_pre":-0.008095853437892452,"car_post":0.005365493681421831,"n_days":11,"alpha":0.000726,"beta":1.0027,"nct_id":"NCT01543763","sponsor":"Merck","ticker":"MRK","favorable":null,"results_date":"2016-08-15"},{"car_full":-0.017170991730694737,"car_pre":0.06095705938779302,"car_post":-0.07812805111848775,"n_days":11,"alpha":-0.000999,"beta":1.4526,"nct_id":"NCT01066819","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2009-03-01"},{"car_full":0.0011311670855230355,"car_pre":-0.010340277458369917,"car_post":0.011471444543892956,"n_days":11,"alpha":0.001756,"beta":0.86,"nct_id":"NCT03867851","sponsor":"Merck","ticker":"MRK","favorable":false,"results_date":"2023-03-01"},{"car_full":0.08944122072063326,"car_pre":0.0381885461964656,"car_post":0.05125267452416767,"n_days":11,"alpha":-0.004243,"beta":0.551,"nct_id":"NCT02948204","sponsor":"Merck","ticker":"MRK","favorable":true,"results_date":"2020-03-28"},{"car_full":-0.03569013083341718,"car_pre":0.00273886155330737,"car_post":-0.03842899238672456,"n_days":11,"alpha":0.002829,"beta":1.5086,"nct_id":"NCT02677116","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2017-11-18"},{"car_full":0.06197159261475042,"car_pre":0.06554245335528922,"car_post":-0.003570860740538786,"n_days":11,"alpha":0.000798,"beta":0.3252,"nct_id":"NCT01772004","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2018-11-10"},{"car_full":0.03706808206581829,"car_pre":0.016310358909830444,"car_post":0.020757723155987846,"n_days":11,"alpha":0.002705,"beta":0.7717,"nct_id":"NCT03491150","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2019-09-19"},{"car_full":-0.037506071641521636,"car_pre":-0.04363994128997607,"car_post":0.006133869648454441,"n_days":11,"alpha":0.001608,"beta":0.4921,"nct_id":"NCT02302131","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2018-12-06"},{"car_full":-0.02529963649321524,"car_pre":-0.006517124533622453,"car_post":-0.01878251195959279,"n_days":11,"alpha":-0.001081,"beta":0.8281,"nct_id":"NCT01283048","sponsor":"AstraZeneca","ticker":"AZN","favorable":null,"results_date":"2011-08-26"},{"car_full":0.08717696499897946,"car_pre":0.07495692205820798,"car_post":0.012220042940771494,"n_days":11,"alpha":-0.001478,"beta":1.0242,"nct_id":"NCT01585233","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2017-09-08"},{"car_full":0.06546198562898406,"car_pre":0.0390872159252926,"car_post":0.02637476970369146,"n_days":11,"alpha":-0.004284,"beta":0.019,"nct_id":"NCT03149679","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2022-01-21"},{"car_full":0.07459887844188498,"car_pre":0.07571887908516102,"car_post":-0.0011200006432760413,"n_days":11,"alpha":-0.001893,"beta":0.7847,"nct_id":"NCT02000622","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2018-10-21"},{"car_full":-0.03177853219133304,"car_pre":0.0383719646313736,"car_post":-0.07015049682270663,"n_days":11,"alpha":0.000271,"beta":1.0512,"nct_id":"NCT04191486","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2022-08-26"},{"car_full":-0.032189161719426394,"car_pre":-0.017535358848012453,"car_post":-0.01465380287141394,"n_days":11,"alpha":0.002304,"beta":0.7543,"nct_id":"NCT03529110","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2020-06-05"},{"car_full":0.024148386512116732,"car_pre":-0.004110685092592328,"car_post":0.028259071604709057,"n_days":11,"alpha":-0.001917,"beta":0.5586,"nct_id":"NCT02099058","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2018-02-01"},{"car_full":0.05921438417915681,"car_pre":0.020979373551776197,"car_post":0.03823501062738062,"n_days":11,"alpha":0.000306,"beta":0.527,"nct_id":"NCT01327612","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2015-03-14"},{"car_full":0.019385174215986012,"car_pre":0.016326440231789224,"car_post":0.00305873398419679,"n_days":11,"alpha":0.001318,"beta":1.136,"nct_id":"NCT03513562","sponsor":"AstraZeneca","ticker":"AZN","favorable":null,"results_date":"2019-08-15"},{"car_full":0.03968648452187962,"car_pre":-0.0007093398152605828,"car_post":0.040395824337140195,"n_days":11,"alpha":-0.001958,"beta":0.3141,"nct_id":"NCT02454959","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2019-06-02"},{"car_full":-0.026466625546912072,"car_pre":0.0025709798154267063,"car_post":-0.029037605362338785,"n_days":11,"alpha":0.002127,"beta":0.2225,"nct_id":"NCT03016936","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2020-01-21"},{"car_full":0.02442965418790928,"car_pre":0.044459069796238426,"car_post":-0.020029415608329142,"n_days":11,"alpha":0.001324,"beta":0.8096,"nct_id":"NCT00574782","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2010-06-15"},{"car_full":0.035560145063652085,"car_pre":0.02485726988897858,"car_post":0.010702875174673514,"n_days":11,"alpha":-0.001544,"beta":1.3976,"nct_id":"NCT02132949","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2021-06-03"},{"car_full":-0.007692323854656827,"car_pre":0.02547291880726793,"car_post":-0.033165242661924756,"n_days":11,"alpha":0.000168,"beta":0.7966,"nct_id":"NCT01132846","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2014-08-29"},{"car_full":0.04428741747985901,"car_pre":0.023621587502553776,"car_post":0.02066582997730523,"n_days":11,"alpha":-0.002211,"beta":0.9346,"nct_id":"NCT03726879","sponsor":"AstraZeneca","ticker":"AZN","favorable":null,"results_date":"2022-12-01"},{"car_full":0.08266243068004438,"car_pre":0.07364809490769113,"car_post":0.009014335772353254,"n_days":11,"alpha":-0.005058,"beta":0.5041,"nct_id":"NCT01896869","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2017-01-05"},{"car_full":-0.06042669067879281,"car_pre":-0.004948446174456476,"car_post":-0.05547824450433633,"n_days":11,"alpha":0.00048,"beta":1.1889,"nct_id":"NCT02403271","sponsor":"AstraZeneca","ticker":"AZN","favorable":false,"results_date":"2019-09-01"},{"car_full":-0.046382070478121554,"car_pre":-0.0070431643283098855,"car_post":-0.039338906149811684,"n_days":11,"alpha":0.001879,"beta":1.3518,"nct_id":"NCT00327795","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2009-01-15"},{"car_full":0.002597902050424401,"car_pre":0.04885804844858872,"car_post":-0.04626014639816432,"n_days":11,"alpha":-0.000941,"beta":1.4778,"nct_id":"NCT01624987","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2020-09-24"},{"car_full":-0.03212131738278105,"car_pre":-0.028270533034613184,"car_post":-0.003850784348167869,"n_days":11,"alpha":0.000307,"beta":0.5999,"nct_id":"NCT04568499","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2022-04-20"},{"car_full":-0.01909836065778457,"car_pre":-0.006912989489740364,"car_post":-0.01218537116804421,"n_days":11,"alpha":-0.000169,"beta":0.7337,"nct_id":"NCT04592484","sponsor":"AstraZeneca","ticker":"AZN","favorable":true,"results_date":"2021-03-25"},{"car_full":0.0427098367710386,"car_pre":0.03642496793710523,"car_post":0.0062848688339333806,"n_days":11,"alpha":0.000206,"beta":0.4237,"nct_id":"NCT01462955","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2019-10-28"},{"car_full":-0.004104295823720709,"car_pre":-0.026512621195429083,"car_post":0.022408325371708376,"n_days":11,"alpha":-0.003161,"beta":0.2638,"nct_id":"NCT01691521","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2014-09-08"},{"car_full":0.05052218630758419,"car_pre":0.026002387693767264,"car_post":0.024519798613816927,"n_days":11,"alpha":-0.00242,"beta":0.6109,"nct_id":"NCT02105948","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2021-11-07"},{"car_full":-0.00022363195551388217,"car_pre":0.007034686062950109,"car_post":-0.007258318018463992,"n_days":11,"alpha":0.001354,"beta":0.7195,"nct_id":"NCT03444714","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2022-12-10"},{"car_full":0.005396475339648528,"car_pre":0.004997870115587248,"car_post":0.0003986052240612802,"n_days":11,"alpha":-0.001787,"beta":0.6772,"nct_id":"NCT02369549","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2017-09-04"},{"car_full":0.011480994338762346,"car_pre":-0.000995485901732463,"car_post":0.012476480240494808,"n_days":11,"alpha":-0.00087,"beta":0.8359,"nct_id":"NCT02135159","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2016-12-10"},{"car_full":-0.0228896568983707,"car_pre":-0.009846991191728226,"car_post":-0.013042665706642472,"n_days":11,"alpha":0.001845,"beta":0.4015,"nct_id":"NCT01853280","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2019-03-06"},{"car_full":-0.08205273997180905,"car_pre":-0.030603991883574384,"car_post":-0.05144874808823468,"n_days":11,"alpha":0.002707,"beta":0.2431,"nct_id":"NCT02341560","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2017-07-24"},{"car_full":-0.006223426764717354,"car_pre":-0.031989345597485064,"car_post":0.02576591883276771,"n_days":11,"alpha":0.00335,"beta":0.3191,"nct_id":"NCT00262223","sponsor":"GSK","ticker":"GSK","favorable":null,"results_date":"2006-06-28"},{"car_full":-0.002091775423921826,"car_pre":0.0009583546956917835,"car_post":-0.0030501301196136144,"n_days":11,"alpha":0.002303,"beta":0.7189,"nct_id":"NCT03760510","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2023-03-27"},{"car_full":0.022984150841178518,"car_pre":0.036197686729986016,"car_post":-0.013213535888807493,"n_days":11,"alpha":0.00098,"beta":0.8255,"nct_id":"NCT03474107","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2019-09-28"},{"car_full":0.015099946011753091,"car_pre":0.018121276533492273,"car_post":-0.0030213305217391823,"n_days":11,"alpha":-0.000401,"beta":0.6491,"nct_id":"NCT02799472","sponsor":"GSK","ticker":"GSK","favorable":null,"results_date":"2020-08-01"},{"car_full":-0.01984218090803383,"car_pre":0.014859102780947781,"car_post":-0.03470128368898161,"n_days":11,"alpha":0.002367,"beta":0.5135,"nct_id":"NCT02076984","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2022-06-12"},{"car_full":-0.0392429499753531,"car_pre":-0.008992464097361078,"car_post":-0.03025048587799202,"n_days":11,"alpha":0.001684,"beta":0.5524,"nct_id":"NCT01302106","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2015-04-28"},{"car_full":0.034328540954660695,"car_pre":0.0100372967369949,"car_post":0.024291244217665788,"n_days":11,"alpha":-0.002845,"beta":0.7567,"nct_id":"NCT00720876","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2011-03-16"},{"car_full":-0.06843531024771787,"car_pre":7.229836500177375e-05,"car_post":-0.06850760861271965,"n_days":11,"alpha":0.000552,"beta":0.5862,"nct_id":"NCT04545060","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2020-02-01"},{"car_full":0.08343654796671392,"car_pre":0.05416542311395213,"car_post":0.029271124852761794,"n_days":11,"alpha":-0.001501,"beta":0.8042,"nct_id":"NCT02807363","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2020-11-09"},{"car_full":-0.008414096674167093,"car_pre":0.0036209290637213365,"car_post":-0.01203502573788843,"n_days":11,"alpha":0.001203,"beta":0.7519,"nct_id":"NCT01614236","sponsor":"GSK","ticker":"GSK","favorable":true,"results_date":"2018-02-22"},{"car_full":-0.05673403477046008,"car_pre":-0.0617109422098996,"car_post":0.004976907439439506,"n_days":11,"alpha":0.004284,"beta":0.6299,"nct_id":"NCT03170960","sponsor":"GSK","ticker":"GSK","favorable":null,"results_date":"2022-06-01"},{"car_full":-0.03333617569954918,"car_pre":0.01257728490257294,"car_post":-0.04591346060212212,"n_days":11,"alpha":0.000626,"beta":0.9025,"nct_id":"NCT02555397","sponsor":"GSK","ticker":"GSK","favorable":false,"results_date":"2019-09-01"},{"car_full":0.041730930980208095,"car_pre":0.029027243429607805,"car_post":0.012703687550600282,"n_days":11,"alpha":-0.001391,"beta":1.4717,"nct_id":"NCT01854918","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2016-10-01"},{"car_full":-0.020591440207846617,"car_pre":0.00198194230712841,"car_post":-0.022573382514975024,"n_days":11,"alpha":0.001184,"beta":0.5398,"nct_id":"NCT02414854","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2018-05-21"},{"car_full":0.04417235982508341,"car_pre":0.008851532248145697,"car_post":0.03532082757693771,"n_days":11,"alpha":0.00039,"beta":0.534,"nct_id":"NCT01627132","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2015-03-15"},{"car_full":0.03595782745433546,"car_pre":0.024136054968281546,"car_post":0.01182177248605391,"n_days":11,"alpha":-0.000147,"beta":0.3995,"nct_id":"NCT02462486","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2018-03-10"},{"car_full":-0.05552327366242912,"car_pre":-0.050195709132017007,"car_post":-0.005327564530412122,"n_days":11,"alpha":0.001778,"beta":2.1361,"nct_id":"NCT02277717","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2017-06-22"},{"car_full":0.020524923629172097,"car_pre":0.008882601868431969,"car_post":0.01164232176074013,"n_days":11,"alpha":5.6e-05,"beta":0.7974,"nct_id":"NCT01340664","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2013-03-15"},{"car_full":0.08430027836627427,"car_pre":0.03815292172851278,"car_post":0.04614735663776151,"n_days":11,"alpha":-0.004274,"beta":0.6163,"nct_id":"NCT01304992","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2015-01-15"},{"car_full":0.01628343077935645,"car_pre":0.021006259460457123,"car_post":-0.004722828681100673,"n_days":11,"alpha":0.000772,"beta":0.8469,"nct_id":"NCT03930121","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2023-09-09"},{"car_full":-0.032018002989516375,"car_pre":-0.020036359465851795,"car_post":-0.011981643523664584,"n_days":11,"alpha":0.003013,"beta":0.4165,"nct_id":"NCT01462617","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2014-06-15"},{"car_full":0.030574471325935697,"car_pre":-0.01945109112021056,"car_post":0.050025562446146254,"n_days":11,"alpha":-0.002411,"beta":1.247,"nct_id":"NCT00683306","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2011-11-14"},{"car_full":-0.05865009336406359,"car_pre":-0.030969188339012868,"car_post":-0.02768090502505072,"n_days":11,"alpha":0.002789,"beta":0.8137,"nct_id":"NCT02912559","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2021-07-12"},{"car_full":-0.0652406554035091,"car_pre":-0.04412444040564528,"car_post":-0.02111621499786382,"n_days":11,"alpha":0.000829,"beta":0.8962,"nct_id":"NCT01854866","sponsor":"Sanofi","ticker":"SNY","favorable":null,"results_date":"2019-12-01"},{"car_full":-0.033586702273522666,"car_pre":-0.018848042456579263,"car_post":-0.014738659816943408,"n_days":11,"alpha":0.003047,"beta":0.4785,"nct_id":"NCT01730040","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2020-06-26"},{"car_full":0.014449262401171467,"car_pre":0.04101781216731758,"car_post":-0.026568549766146095,"n_days":11,"alpha":-0.000521,"beta":0.492,"nct_id":"NCT02296801","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2019-02-02"},{"car_full":0.049663131812869035,"car_pre":0.04293457252776251,"car_post":0.006728559285106531,"n_days":11,"alpha":-0.000598,"beta":0.5966,"nct_id":"NCT03724136","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2021-10-04"},{"car_full":-0.010768458479896905,"car_pre":0.005597558158140003,"car_post":-0.016366016638036912,"n_days":11,"alpha":0.001636,"beta":0.9905,"nct_id":"NCT01263600","sponsor":"Sanofi","ticker":"SNY","favorable":null,"results_date":"2015-06-08"},{"car_full":-0.030141831839071223,"car_pre":0.020692439761235172,"car_post":-0.050834271600306395,"n_days":11,"alpha":0.001968,"beta":0.5177,"nct_id":"NCT02649582","sponsor":"Sanofi","ticker":"SNY","favorable":true,"results_date":"2020-08-01"},{"car_full":-0.005054591125431232,"car_pre":0.013053401777896018,"car_post":-0.01810799290332725,"n_days":11,"alpha":-0.002667,"beta":0.3689,"nct_id":"NCT01998880","sponsor":"Sanofi","ticker":"SNY","favorable":null,"results_date":"2018-01-15"},{"car_full":0.07123614827040249,"car_pre":0.08159388665633378,"car_post":-0.010357738385931304,"n_days":11,"alpha":0.000154,"beta":1.1969,"nct_id":"NCT00463580","sponsor":"Sanofi","ticker":"SNY","favorable":false,"results_date":"2008-11-01"},{"car_full":-0.04018777925939712,"car_pre":-0.058440201688435,"car_post":0.018252422429037875,"n_days":11,"alpha":-0.003079,"beta":0.8078,"nct_id":"NCT04988035","sponsor":"Sanofi","ticker":"SNY","favorable":null,"results_date":"2025-06-01"},{"car_full":0.06452344707712877,"car_pre":0.039430887476637734,"car_post":0.025092559600491032,"n_days":11,"alpha":6.9e-05,"beta":1.062,"nct_id":"NCT01611090","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2017-10-05"},{"car_full":-0.15982774221908547,"car_pre":0.00705671882511651,"car_post":-0.166884461044202,"n_days":11,"alpha":0.000147,"beta":0.7079,"nct_id":"NCT01474512","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2019-06-18"},{"car_full":-0.0068342832403785435,"car_pre":-0.015161528129551821,"car_post":0.008327244889173278,"n_days":11,"alpha":-0.005716,"beta":1.4899,"nct_id":"NCT02246426","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2018-06-04"},{"car_full":0.011920389108708025,"car_pre":0.009062899806809946,"car_post":0.0028574893018980772,"n_days":11,"alpha":0.001533,"beta":1.5127,"nct_id":"NCT01671735","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2016-01-01"},{"car_full":-0.014692441980952212,"car_pre":-0.0051671030227360675,"car_post":-0.009525338958216147,"n_days":11,"alpha":-0.003001,"beta":0.9392,"nct_id":"NCT02684292","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2021-10-16"},{"car_full":-0.05136859618095648,"car_pre":0.008450646750886975,"car_post":-0.05981924293184345,"n_days":11,"alpha":-3.6e-05,"beta":1.3108,"nct_id":"NCT02035982","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2018-10-15"},{"car_full":0.031333078651720886,"car_pre":0.05285009935993755,"car_post":-0.021517020708216664,"n_days":11,"alpha":0.004298,"beta":1.0752,"nct_id":"NCT01685138","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2016-01-20"},{"car_full":0.01795559931757512,"car_pre":-0.012198202969162823,"car_post":0.030153802286737943,"n_days":11,"alpha":-0.000315,"beta":1.139,"nct_id":"NCT03006068","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2021-03-25"},{"car_full":-0.05748035765928697,"car_pre":-0.06000782967665504,"car_post":0.002527472017368081,"n_days":11,"alpha":0.001667,"beta":0.8187,"nct_id":"NCT03580356","sponsor":"AbbVie","ticker":"ABBV","favorable":null,"results_date":"2022-11-01"},{"car_full":0.02196945406579944,"car_pre":0.005571513405153123,"car_post":0.016397940660646322,"n_days":11,"alpha":0.000835,"beta":1.0224,"nct_id":"NCT01023308","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2014-11-12"},{"car_full":0.02860072667264888,"car_pre":0.009773143699977603,"car_post":0.01882758297267128,"n_days":11,"alpha":-0.00024,"beta":1.1543,"nct_id":"NCT01505855","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2015-02-15"},{"car_full":0.013771451016568292,"car_pre":0.023589409270623203,"car_post":-0.009817958254054907,"n_days":11,"alpha":-0.003545,"beta":0.9584,"nct_id":"NCT02348489","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2020-09-21"},{"car_full":-0.019562752004489332,"car_pre":-0.013187643623549298,"car_post":-0.006375108380940034,"n_days":11,"alpha":0.001178,"beta":0.9401,"nct_id":"NCT02970318","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2024-03-15"},{"car_full":-0.011085856518548654,"car_pre":-0.030390531785563543,"car_post":0.019304675267014886,"n_days":11,"alpha":-0.003198,"beta":1.6582,"nct_id":"NCT01645280","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2018-06-13"},{"car_full":0.10070232526191171,"car_pre":0.018302682427312235,"car_post":0.08239964283459947,"n_days":11,"alpha":-0.003181,"beta":1.7454,"nct_id":"NCT02571348","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2020-03-09"},{"car_full":0.014272334010851087,"car_pre":-0.027701684830755,"car_post":0.041974018841606085,"n_days":11,"alpha":-0.003353,"beta":0.9043,"nct_id":"NCT03596697","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2020-06-01"},{"car_full":0.013324140005094517,"car_pre":-1.5140143048361643e-06,"car_post":0.013325654019399353,"n_days":11,"alpha":0.003087,"beta":0.939,"nct_id":"NCT01466374","sponsor":"AbbVie","ticker":"ABBV","favorable":true,"results_date":"2015-06-01"},{"car_full":-0.04116356340633626,"car_pre":-0.008705036043605393,"car_post":-0.03245852736273086,"n_days":11,"alpha":0.003848,"beta":0.9225,"nct_id":"NCT04528667","sponsor":"AbbVie","ticker":"ABBV","favorable":false,"results_date":"2020-07-01"},{"car_full":0.0012906020509925401,"car_pre":0.002497792843969381,"car_post":-0.001207190792976839,"n_days":11,"alpha":0.003033,"beta":0.8585,"nct_id":"NCT03891953","sponsor":"AbbVie","ticker":"ABBV","favorable":null,"results_date":"2023-09-15"},{"car_full":-0.025217193593153983,"car_pre":-0.011569718036414182,"car_post":-0.013647475556739803,"n_days":11,"alpha":0.000713,"beta":0.5193,"nct_id":"NCT02041533","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2018-07-16"},{"car_full":-0.01767967311363531,"car_pre":-0.024141316081385634,"car_post":0.006461642967750328,"n_days":11,"alpha":-0.001609,"beta":0.9347,"nct_id":"NCT01721772","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2015-05-31"},{"car_full":-0.09888519817964493,"car_pre":-0.02577415892574917,"car_post":-0.07311103925389577,"n_days":11,"alpha":0.003152,"beta":0.6342,"nct_id":"NCT02231749","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2018-04-05"},{"car_full":0.022844343086454305,"car_pre":0.014654227794023509,"car_post":0.008190115292430798,"n_days":11,"alpha":-0.000806,"beta":1.2029,"nct_id":"NCT02125461","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2017-09-10"},{"car_full":-0.04177551848177567,"car_pre":-0.05241055617672556,"car_post":0.010635037694949886,"n_days":11,"alpha":0.000268,"beta":0.5279,"nct_id":"NCT02388763","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2019-06-24"},{"car_full":0.07236525418004641,"car_pre":0.004586725774450451,"car_post":0.06777852840559596,"n_days":11,"alpha":0.002422,"beta":1.0411,"nct_id":"NCT01626222","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2015-03-01"},{"car_full":0.10118881483102356,"car_pre":0.06715196257328868,"car_post":0.034036852257734895,"n_days":11,"alpha":-0.002993,"beta":0.7575,"nct_id":"NCT03043209","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2020-08-10"},{"car_full":0.0210617015708151,"car_pre":0.05088254220447372,"car_post":-0.029820840633658627,"n_days":11,"alpha":0.000125,"beta":1.3496,"nct_id":"NCT01568827","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":null,"results_date":"2015-01-15"},{"car_full":-0.008339503757621968,"car_pre":-0.02647246806490989,"car_post":0.018132964307287922,"n_days":11,"alpha":-0.001418,"beta":1.0919,"nct_id":"NCT02684825","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2021-06-23"},{"car_full":0.08578224044891333,"car_pre":0.08641732030104136,"car_post":-0.0006350798521280402,"n_days":11,"alpha":0.001047,"beta":0.9484,"nct_id":"NCT01734928","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2015-03-09"},{"car_full":0.003030852802491755,"car_pre":0.0006417825750331782,"car_post":0.0023890702274585764,"n_days":11,"alpha":-0.0012,"beta":0.6498,"nct_id":"NCT03003000","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":null,"results_date":"2023-04-15"},{"car_full":0.09540253503398911,"car_pre":0.06349252100009505,"car_post":0.031910014033894055,"n_days":11,"alpha":-0.002837,"beta":1.0519,"nct_id":"NCT01673594","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2015-09-25"},{"car_full":0.003952623126985858,"car_pre":0.012620348520936618,"car_post":-0.008667725393950762,"n_days":11,"alpha":0.002669,"beta":0.53,"nct_id":"NCT02535078","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2022-04-11"},{"car_full":-0.023671532892276366,"car_pre":-0.007273925616135377,"car_post":-0.01639760727614099,"n_days":11,"alpha":0.001158,"beta":1.0961,"nct_id":"NCT00785850","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2013-04-01"},{"car_full":0.004458368014715739,"car_pre":-0.011883063706336426,"car_post":0.016341431721052166,"n_days":11,"alpha":0.000538,"beta":0.9023,"nct_id":"NCT02076594","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2021-06-04"},{"car_full":0.030901159880679086,"car_pre":0.0676197211600846,"car_post":-0.03671856127940554,"n_days":11,"alpha":-0.000528,"beta":1.1672,"nct_id":"NCT02366143","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2021-01-15"},{"car_full":-0.032036242356896304,"car_pre":-0.021875190835521346,"car_post":-0.010161051521374963,"n_days":11,"alpha":-0.000355,"beta":1.1796,"nct_id":"NCT02267382","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2018-01-20"},{"car_full":0.029839918332316504,"car_pre":0.02669188751017316,"car_post":0.0031480308221433382,"n_days":11,"alpha":0.000309,"beta":1.087,"nct_id":"NCT01474135","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":null,"results_date":"2016-04-01"},{"car_full":-0.012989607799929425,"car_pre":0.01283509677865884,"car_post":-0.025824704578588268,"n_days":11,"alpha":0.000652,"beta":1.1815,"nct_id":"NCT00078806","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":false,"results_date":"2008-09-15"},{"car_full":-0.010585853745854176,"car_pre":0.0010129525578361815,"car_post":-0.01159880630369036,"n_days":11,"alpha":-0.00162,"beta":0.924,"nct_id":"NCT03033576","sponsor":"Bristol-Myers Squibb","ticker":"BMY","favorable":true,"results_date":"2020-08-28"},{"car_full":-0.09910381475092116,"car_pre":-0.07196207334145753,"car_post":-0.027141741409463627,"n_days":11,"alpha":0.00581,"beta":0.9147,"nct_id":"NCT01876511","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2021-02-04"},{"car_full":-0.022107488441240646,"car_pre":-0.026719431979827606,"car_post":0.00461194353858696,"n_days":11,"alpha":0.001148,"beta":0.7771,"nct_id":"NCT03548935","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2022-06-04"},{"car_full":0.013629840012163278,"car_pre":0.004420248160325532,"car_post":0.009209591851837746,"n_days":11,"alpha":-0.000376,"beta":0.9184,"nct_id":"NCT01764646","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2017-09-12"},{"car_full":-0.15351809558228202,"car_pre":-0.1226525171493693,"car_post":-0.030865578432912738,"n_days":11,"alpha":0.002783,"beta":0.9164,"nct_id":"NCT02008916","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2016-11-23"},{"car_full":-0.12156128353898102,"car_pre":-0.07139780975148044,"car_post":-0.050163473787500565,"n_days":11,"alpha":0.007164,"beta":1.139,"nct_id":"NCT03887455","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2023-07-17"},{"car_full":0.027826169798802522,"car_pre":0.03174138788914954,"car_post":-0.003915218090347024,"n_days":11,"alpha":-0.000341,"beta":1.0685,"nct_id":"NCT02477800","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2021-06-25"},{"car_full":-0.009656337916356311,"car_pre":0.0003406444911317058,"car_post":-0.009996982407488017,"n_days":11,"alpha":0.002374,"beta":0.4301,"nct_id":"NCT01210911","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2014-04-12"},{"car_full":0.02124582320980889,"car_pre":0.012548518426470126,"car_post":0.008697304783338765,"n_days":11,"alpha":-0.00123,"beta":1.1248,"nct_id":"NCT01168973","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2018-04-15"},{"car_full":0.013213090717119926,"car_pre":-0.014722960706428935,"car_post":0.027936051423548863,"n_days":11,"alpha":-0.002778,"beta":1.1012,"nct_id":"NCT00843817","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2013-06-25"},{"car_full":-0.06493935540970336,"car_pre":-0.010534615833181153,"car_post":-0.05440473957652221,"n_days":11,"alpha":-0.00081,"beta":1.591,"nct_id":"NCT02477787","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2021-09-01"},{"car_full":-0.022107488441240646,"car_pre":-0.026719431979827606,"car_post":0.00461194353858696,"n_days":11,"alpha":0.001148,"beta":0.7771,"nct_id":"NCT01668784","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2022-06-05"},{"car_full":0.2152003817249234,"car_pre":0.12761348819646576,"car_post":0.08758689352845762,"n_days":11,"alpha":-0.004589,"beta":1.0223,"nct_id":"NCT03710486","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2020-12-10"},{"car_full":0.005524120071612917,"car_pre":0.013034019450865443,"car_post":-0.007509899379252526,"n_days":11,"alpha":0.000441,"beta":0.6998,"nct_id":"NCT01701089","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2014-01-05"},{"car_full":0.04973538131446981,"car_pre":0.0338650088988428,"car_post":0.015870372415627006,"n_days":11,"alpha":0.002317,"beta":0.6316,"nct_id":"NCT02099578","sponsor":"Eli Lilly","ticker":"LLY","favorable":null,"results_date":"2018-08-01"},{"car_full":0.0487927233657927,"car_pre":0.05455915689367466,"car_post":-0.005766433527881977,"n_days":11,"alpha":-0.004248,"beta":0.8646,"nct_id":"NCT03023150","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2020-09-20"},{"car_full":-0.045931531816522805,"car_pre":-0.019770911023531238,"car_post":-0.02616062079299156,"n_days":11,"alpha":0.000687,"beta":1.2928,"nct_id":"NCT01478282","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2016-02-10"},{"car_full":-0.021718413446243187,"car_pre":0.026651239369751032,"car_post":-0.04836965281599422,"n_days":11,"alpha":-0.001686,"beta":0.773,"nct_id":"NCT02925117","sponsor":"Eli Lilly","ticker":"LLY","favorable":null,"results_date":"2019-06-01"},{"car_full":0.04669315624509604,"car_pre":0.014133728369188817,"car_post":0.032559427875907224,"n_days":11,"alpha":-0.001917,"beta":1.4948,"nct_id":"NCT00594425","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2007-11-04"},{"car_full":-0.03320568342196961,"car_pre":-0.02792016601985391,"car_post":-0.0052855174021156975,"n_days":11,"alpha":0.001953,"beta":0.8245,"nct_id":"NCT01227135","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2014-06-01"},{"car_full":0.03090240464995464,"car_pre":0.0007017625704510092,"car_post":0.030200642079503633,"n_days":11,"alpha":-0.000236,"beta":1.0237,"nct_id":"NCT03985293","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2022-04-01"},{"car_full":-0.016651278801126282,"car_pre":-0.054555184558729965,"car_post":0.03790390575760368,"n_days":11,"alpha":0.001805,"beta":0.8236,"nct_id":"NCT02702102","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2019-03-15"},{"car_full":-0.05957285909253417,"car_pre":-0.05507967281662712,"car_post":-0.004493186275907056,"n_days":11,"alpha":0.002264,"beta":1.1646,"nct_id":"NCT00328172","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2009-05-15"},{"car_full":0.00635097756842733,"car_pre":0.016797364462756363,"car_post":-0.010446386894329031,"n_days":11,"alpha":0.002266,"beta":1.0102,"nct_id":"NCT01951690","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2016-01-15"},{"car_full":0.11947904607755583,"car_pre":0.046658350970736326,"car_post":0.07282069510681952,"n_days":11,"alpha":0.001323,"beta":1.2124,"nct_id":"NCT04252664","sponsor":"Eli Lilly","ticker":"LLY","favorable":true,"results_date":"2023-04-28"},{"car_full":0.0625548658494535,"car_pre":0.011400274512115404,"car_post":0.051154591337338094,"n_days":11,"alpha":-0.001233,"beta":0.6426,"nct_id":"NCT01202773","sponsor":"Eli Lilly","ticker":"LLY","favorable":false,"results_date":"2019-07-26"},{"car_full":-0.06459770167561545,"car_pre":-0.05951996458288595,"car_post":-0.005077737092729502,"n_days":11,"alpha":0.001293,"beta":1.586,"nct_id":"NCT01764464","sponsor":"Amgen","ticker":"AMGN","favorable":false,"results_date":"2017-03-17"},{"car_full":-0.004533954396989323,"car_pre":-0.021862458060691176,"car_post":0.01732850366370185,"n_days":11,"alpha":-0.002316,"beta":1.8996,"nct_id":"NCT02059850","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2017-05-28"},{"car_full":-0.023662567745461008,"car_pre":0.008637426997962265,"car_post":-0.03229999474342327,"n_days":11,"alpha":-0.0013,"beta":1.5925,"nct_id":"NCT01174004","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2011-02-25"},{"car_full":0.011480360602016845,"car_pre":0.022321732886371005,"car_post":-0.01084137228435416,"n_days":11,"alpha":-0.000135,"beta":0.9511,"nct_id":"NCT01185509","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2012-10-24"},{"car_full":0.0133235621749389,"car_pre":0.001993985616675076,"car_post":0.011329576558263825,"n_days":11,"alpha":0.000283,"beta":1.3391,"nct_id":"NCT02157831","sponsor":"Amgen","ticker":"AMGN","favorable":false,"results_date":"2017-11-30"},{"car_full":-0.010921101726350847,"car_pre":-0.01607725387603092,"car_post":0.005156152149680078,"n_days":11,"alpha":0.000618,"beta":1.7688,"nct_id":"NCT01627249","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2017-03-01"},{"car_full":0.0071054014132777114,"car_pre":0.01235965231216196,"car_post":-0.00525425089888425,"n_days":11,"alpha":-0.002015,"beta":0.8032,"nct_id":"NCT03150381","sponsor":"Amgen","ticker":"AMGN","favorable":null,"results_date":"2021-04-15"},{"car_full":0.022617306646792186,"car_pre":-0.010012393438752664,"car_post":0.03262970008554485,"n_days":11,"alpha":0.000335,"beta":0.7934,"nct_id":"NCT02785939","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2022-10-20"},{"car_full":0.0133235621749389,"car_pre":0.001993985616675076,"car_post":0.011329576558263825,"n_days":11,"alpha":0.000283,"beta":1.3391,"nct_id":"NCT02059876","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2017-11-30"},{"car_full":-0.0654363697505444,"car_pre":-0.005949726231423515,"car_post":-0.059486643519120884,"n_days":11,"alpha":0.002075,"beta":0.7482,"nct_id":"NCT00091832","sponsor":"Amgen","ticker":"AMGN","favorable":false,"results_date":"2009-08-11"},{"car_full":0.10037968877726448,"car_pre":0.03361537305129353,"car_post":0.06676431572597095,"n_days":11,"alpha":-0.001806,"beta":1.3196,"nct_id":"NCT01611272","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2015-07-23"},{"car_full":-0.0006213306781698022,"car_pre":0.005107404384918874,"car_post":-0.005728735063088675,"n_days":11,"alpha":0.002234,"beta":1.2293,"nct_id":"NCT00881920","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2016-09-18"},{"car_full":0.02261925497524711,"car_pre":-0.0022782166828230017,"car_post":0.024897471658070113,"n_days":11,"alpha":0.001629,"beta":1.2441,"nct_id":"NCT02346071","sponsor":"Amgen","ticker":"AMGN","favorable":true,"results_date":"2017-09-07"},{"car_full":0.032880569764462776,"car_pre":0.009016704293739146,"car_post":0.02386386547072363,"n_days":11,"alpha":-0.001277,"beta":1.1163,"nct_id":"NCT02406521","sponsor":"Amgen","ticker":"AMGN","favorable":false,"results_date":"2016-07-01"},{"car_full":-0.07614827890870013,"car_pre":-0.06843986402809348,"car_post":-0.007708414880606654,"n_days":11,"alpha":-0.001414,"beta":1.32,"nct_id":"NCT01285609","sponsor":"Amgen","ticker":"AMGN","favorable":false,"results_date":"2020-10-08"},{"car_full":-0.014272805776770068,"car_pre":-0.040388096566178866,"car_post":0.026115290789408798,"n_days":11,"alpha":0.001702,"beta":1.4267,"nct_id":"NCT01641640","sponsor":"Gilead","ticker":"GILD","favorable":false,"results_date":"2014-04-11"},{"car_full":0.00048585009186909514,"car_pre":-0.01371845460989735,"car_post":0.01420430470176644,"n_days":11,"alpha":0.001246,"beta":0.8486,"nct_id":"NCT02065869","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2016-05-20"},{"car_full":0.01421959213926314,"car_pre":0.026465566255812215,"car_post":-0.012245974116549067,"n_days":11,"alpha":-0.00021,"beta":1.7471,"nct_id":"NCT03036150","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2019-09-14"},{"car_full":0.020030308584999483,"car_pre":0.018025534415066845,"car_post":0.0020047741699326335,"n_days":11,"alpha":-0.002489,"beta":0.7791,"nct_id":"NCT02477332","sponsor":"Gilead","ticker":"GILD","favorable":false,"results_date":"2019-04-11"},{"car_full":-0.06668884101218366,"car_pre":-0.01880365106269459,"car_post":-0.04788518994948907,"n_days":11,"alpha":0.003013,"beta":1.4922,"nct_id":"NCT02052778","sponsor":"Gilead","ticker":"GILD","favorable":false,"results_date":"2017-09-08"},{"car_full":0.0351876663937812,"car_pre":0.02916282991858863,"car_post":0.0060248364751925715,"n_days":11,"alpha":0.001294,"beta":1.0354,"nct_id":"NCT03036124","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2019-06-14"},{"car_full":-0.010930034520013716,"car_pre":-0.0015353984914193942,"car_post":-0.009394636028594317,"n_days":11,"alpha":0.000756,"beta":0.7904,"nct_id":"NCT02332720","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2019-03-04"},{"car_full":-0.056030411316924836,"car_pre":-0.06064185976944035,"car_post":0.004611448452515515,"n_days":11,"alpha":0.001616,"beta":0.5577,"nct_id":"NCT02603432","sponsor":"Gilead","ticker":"GILD","favorable":false,"results_date":"2020-05-22"},{"car_full":-0.034318187489268674,"car_pre":-0.004498358948327421,"car_post":-0.02981982854094125,"n_days":11,"alpha":0.002335,"beta":1.7977,"nct_id":"NCT01480831","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2013-04-23"},{"car_full":-0.01944347846707417,"car_pre":0.00036899069993802033,"car_post":-0.019812469167012195,"n_days":11,"alpha":0.001052,"beta":0.4963,"nct_id":"NCT04280705","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2020-05-27"},{"car_full":0.03052723443332733,"car_pre":-0.02088405998295319,"car_post":0.05141129441628051,"n_days":11,"alpha":-0.001069,"beta":0.8516,"nct_id":"NCT01878799","sponsor":"Gilead","ticker":"GILD","favorable":null,"results_date":"2021-03-01"},{"car_full":-0.06935411357044648,"car_pre":-0.07847597310428377,"car_post":0.009121859533837288,"n_days":11,"alpha":0.005645,"beta":0.9848,"nct_id":"NCT01559818","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2014-10-16"},{"car_full":-0.026402936441686353,"car_pre":0.039399814766965656,"car_post":-0.065802751208652,"n_days":11,"alpha":-0.001862,"beta":0.9945,"nct_id":"NCT02740049","sponsor":"Gilead","ticker":"GILD","favorable":false,"results_date":"2024-01-15"},{"car_full":-0.002497596268979602,"car_pre":0.0020317736120670405,"car_post":-0.004529369881046643,"n_days":11,"alpha":-0.001317,"beta":0.757,"nct_id":"NCT02607930","sponsor":"Gilead","ticker":"GILD","favorable":true,"results_date":"2021-12-05"},{"car_full":0.10671357432034347,"car_pre":0.09171374221738067,"car_post":0.014999832102962784,"n_days":11,"alpha":0.004157,"beta":1.046,"nct_id":"NCT02501135","sponsor":"Gilead","ticker":"GILD","favorable":null,"results_date":"2022-11-01"},{"car_full":-0.022839719710521587,"car_pre":0.01659193672547053,"car_post":-0.03943165643599212,"n_days":11,"alpha":-0.000476,"beta":1.0693,"nct_id":"NCT01272219","sponsor":"Novo Nordisk","ticker":"NVO","favorable":false,"results_date":"2016-09-16"},{"car_full":0.052233772635021034,"car_pre":-0.0015187112614565247,"car_post":0.05375248389647756,"n_days":11,"alpha":0.000502,"beta":0.5192,"nct_id":"NCT03548987","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2021-02-10"},{"car_full":0.04639343418944538,"car_pre":0.022574852449605706,"car_post":0.023818581739839674,"n_days":11,"alpha":0.001097,"beta":1.1299,"nct_id":"NCT03985890","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2020-03-01"},{"car_full":-0.058841064388975364,"car_pre":-0.012693826626507537,"car_post":-0.04614723776246784,"n_days":11,"alpha":-0.001172,"beta":0.8956,"nct_id":"NCT01720446","sponsor":"Novo Nordisk","ticker":"NVO","favorable":false,"results_date":"2016-06-13"},{"car_full":-0.04896813675710286,"car_pre":-0.006140944380395891,"car_post":-0.04282719237670697,"n_days":11,"alpha":-0.002143,"beta":0.8926,"nct_id":"NCT03574597","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2021-03-18"},{"car_full":0.169872059339352,"car_pre":0.18315266783088197,"car_post":-0.013280608491529948,"n_days":11,"alpha":-0.002042,"beta":0.6137,"nct_id":"NCT05035095","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2023-08-08"},{"car_full":-0.0026714626804194216,"car_pre":0.01794586551433335,"car_post":-0.02061732819475277,"n_days":11,"alpha":0.003024,"beta":1.2234,"nct_id":"NCT04074161","sponsor":"Novo Nordisk","ticker":"NVO","favorable":false,"results_date":"2024-05-24"},{"car_full":-0.08722887248008923,"car_pre":-0.04345330910810487,"car_post":-0.043775563371984356,"n_days":11,"alpha":0.005295,"beta":1.278,"nct_id":"NCT01394952","sponsor":"Novo Nordisk","ticker":"NVO","favorable":null,"results_date":"2017-06-12"},{"car_full":0.03898489948661258,"car_pre":0.03577207016546829,"car_post":0.0032128293211442973,"n_days":11,"alpha":-7.1e-05,"beta":0.6505,"nct_id":"NCT02906930","sponsor":"Novo Nordisk","ticker":"NVO","favorable":null,"results_date":"2019-06-11"},{"car_full":0.020288006384218737,"car_pre":-0.018343805599218933,"car_post":0.038631811983437674,"n_days":11,"alpha":0.000751,"beta":0.5939,"nct_id":"NCT01191268","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2015-07-02"},{"car_full":0.028856033838527168,"car_pre":-0.00763355494015149,"car_post":0.03648958877867867,"n_days":11,"alpha":-0.000992,"beta":0.8385,"nct_id":"NCT01777282","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2017-09-15"},{"car_full":-0.03784189691852401,"car_pre":-0.00653937102100346,"car_post":-0.031302525897520556,"n_days":11,"alpha":0.001141,"beta":0.2408,"nct_id":"NCT03819153","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2021-03-02"},{"car_full":0.011153366815508249,"car_pre":0.006928701248677303,"car_post":0.004224665566830943,"n_days":11,"alpha":0.004829,"beta":0.4071,"nct_id":"NCT03914326","sponsor":"Novo Nordisk","ticker":"NVO","favorable":null,"results_date":"2020-06-15"},{"car_full":-0.09772324790173341,"car_pre":-0.09126720676076394,"car_post":-0.006456041140969472,"n_days":11,"alpha":0.002993,"beta":0.6927,"nct_id":"NCT01076426","sponsor":"Novo Nordisk","ticker":"NVO","favorable":false,"results_date":"2012-05-31"},{"car_full":-0.05807240339362384,"car_pre":-0.0452955414932293,"car_post":-0.012776861900394548,"n_days":11,"alpha":0.00156,"beta":0.2215,"nct_id":"NCT02453711","sponsor":"Novo Nordisk","ticker":"NVO","favorable":true,"results_date":"2021-02-24"}],"summary":{"n_events":308,"mean_car":0.0005,"mean_pre_car":0.0016,"mean_car_favorable":0.0038,"mean_car_unfavorable":-0.0021}};
+var MT_CORR={"market_cap_vs_favorable_rate":{"rho":-0.2381,"p_value":0.412278,"n":14},"market_cap_vs_softness":{"rho":null,"p_value":null,"n":0},"market_cap_vs_pre_car":{"rho":-0.622,"p_value":0.01755,"n":14}};
+
+/* === helpers === */
+function escapeHtml(s){var d=document.createElement('div');d.appendChild(document.createTextNode(s));return d.innerHTML;}
+
+/* === scroll fade-in === */
+(function(){
+    var secs=document.querySelectorAll('.mt-section:not(.mt-visible)');
+    var obs=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.isIntersecting){
+                e.target.classList.add('mt-visible');
+                var bars=e.target.querySelectorAll('.mt-bar-fill[data-width]');
+                bars.forEach(function(b,i){
+                    setTimeout(function(){b.style.width=b.getAttribute('data-width')+'%';},200+i*150);
+                });
+                obs.unobserve(e.target);
+            }
+        });
+    },{threshold:0.15});
+    secs.forEach(function(s){obs.observe(s);});
+})();
+
+/* === nav show/hide === */
+(function(){
+    var nav=document.getElementById('mt-nav');
+    window.addEventListener('scroll',function(){
+        if(window.scrollY>300) nav.classList.remove('mt-hidden');
+        else nav.classList.add('mt-hidden');
+    });
+})();
+
+/* === sponsor leaderboard === */
+(function(){
+    var grid=document.getElementById('mt-sponsor-grid');
+    if(!grid||!MT_BIAS.per_sponsor)return;
+    var sp=MT_BIAS.per_sponsor.slice().sort(function(a,b){
+        if(b.rate!==a.rate) return b.rate-a.rate;
+        return b.total-a.total;
+    });
+    sp.forEach(function(s,i){
+        var rc='mt-rate-low';
+        if(s.rate>60) rc='mt-rate-high';
+        else if(s.rate>30) rc='mt-rate-mid';
+        var c=document.createElement('div');
+        c.className='mt-sponsor-card';
+        var h='';
+        h+='<div class="mt-sponsor-rank">#'+(i+1)+'<'+'/div>';
+        h+='<div class="mt-sponsor-name">'+escapeHtml(s.name)+'<'+'/div>';
+        h+='<div class="mt-sponsor-stats">';
+        h+='<div><div class="mt-sponsor-stat-val '+rc+'">'+s.rate.toFixed(1)+'%<'+'/div>';
+        h+='<div class="mt-sponsor-stat-lbl">Favorable<'+'/div><'+'/div>';
+        h+='<div><div class="mt-sponsor-stat-val" style="color:#e0e0e8">'+s.total+'<'+'/div>';
+        h+='<div class="mt-sponsor-stat-lbl">Trials<'+'/div><'+'/div>';
+        h+='<div><div class="mt-sponsor-stat-val" style="color:#e0e0e8">'+s.favorable+'<'+'/div>';
+        h+='<div class="mt-sponsor-stat-lbl">Favorable<'+'/div><'+'/div>';
+        h+='<'+'/div>';
+        c.innerHTML=h;
+        grid.appendChild(c);
+    });
+})();
+
+/* === stock event study panel === */
+(function(){
+    var panel=document.getElementById('mt-stock-panel');
+    if(!panel)return;
+    var events=MT_STOCKS.events||[];
+    var summary=MT_STOCKS.summary||{};
+    if(events.length===0){
+        panel.className+=' mt-stock-empty';
+        panel.innerHTML=
+            '<div class="mt-stock-empty-icon">&#x1F4C8;<'+'/div>'+
+            '<div class="mt-stock-empty-msg">Stock event study data not yet collected.<'+'/div>';
+        return;
+    }
+    /* summary stats */
+    var statsHtml='<div class="mt-stock-stats">';
+    statsHtml+='<div class="mt-stock-stat"><div class="mt-stock-stat-val" style="color:#ff6b6b">'+events.length+'<'+'/div><div class="mt-stock-stat-lbl">Events Analyzed<'+'/div><'+'/div>';
+    if(summary.mean_car!=null){
+        var mc=(summary.mean_car*100).toFixed(2);
+        var col=summary.mean_car>=0?'#4ecdc4':'#ff6b6b';
+        statsHtml+='<div class="mt-stock-stat"><div class="mt-stock-stat-val" style="color:'+col+'">'+mc+'%<'+'/div><div class="mt-stock-stat-lbl">Mean CAR[-5,+5]<'+'/div><'+'/div>';
+    }
+    if(summary.mean_car_favorable!=null){
+        var mf=(summary.mean_car_favorable*100).toFixed(2);
+        statsHtml+='<div class="mt-stock-stat"><div class="mt-stock-stat-val" style="color:#4ecdc4">'+mf+'%<'+'/div><div class="mt-stock-stat-lbl">CAR (Favorable)<'+'/div><'+'/div>';
+    }
+    if(summary.mean_car_unfavorable!=null){
+        var mu=(summary.mean_car_unfavorable*100).toFixed(2);
+        statsHtml+='<div class="mt-stock-stat"><div class="mt-stock-stat-val" style="color:#f0a500">'+mu+'%<'+'/div><div class="mt-stock-stat-lbl">CAR (Unfavorable)<'+'/div><'+'/div>';
+    }
+    if(summary.mean_pre_car!=null){
+        var mp=(summary.mean_pre_car*100).toFixed(3);
+        var pc=summary.mean_pre_car>=0?'#4ecdc4':'#ff6b6b';
+        statsHtml+='<div class="mt-stock-stat"><div class="mt-stock-stat-val" style="color:'+pc+'">'+mp+'%<'+'/div><div class="mt-stock-stat-lbl">Pre-posting CAR (Leakage)<'+'/div><'+'/div>';
+    }
+    statsHtml+='<'+'/div>';
+    panel.innerHTML=statsHtml;
+
+    /* Canvas: dot strip of individual event CARs */
+    var canvasWrap=document.createElement('div');
+    canvasWrap.className='mt-canvas-wrap';
+    canvasWrap.style.marginTop='0';
+    var canvasLabel=document.createElement('div');
+    canvasLabel.className='mt-label';
+    canvasLabel.textContent='Individual Event CARs [-5,+5] (each dot = one trial result)';
+    canvasWrap.appendChild(canvasLabel);
+    var canvas=document.createElement('canvas');
+    canvas.id='mt-car-canvas';
+    canvas.width=1000;
+    canvas.height=300;
+    canvas.style.width='100%';
+    canvas.style.height='auto';
+    canvasWrap.appendChild(canvas);
+    panel.appendChild(canvasWrap);
+
+    /* draw */
+    setTimeout(function(){drawCARChart(canvas,events,summary);},300);
+})();
+
+function drawCARChart(canvas,events,summary){
+    var ctx=canvas.getContext('2d');
+    var W=canvas.width, H=canvas.height;
+    var pad={top:30,right:30,bottom:40,left:70};
+    var plotW=W-pad.left-pad.right;
+    var plotH=H-pad.top-pad.bottom;
+
+    /* sort by CAR */
+    var sorted=events.slice().sort(function(a,b){return a.car_full-b.car_full;});
+    var minC=Math.min.apply(null,sorted.map(function(e){return e.car_full;}));
+    var maxC=Math.max.apply(null,sorted.map(function(e){return e.car_full;}));
+    var range=Math.max(Math.abs(minC),Math.abs(maxC))*1.15;
+    if(range<0.01) range=0.05;
+
+    /* background */
+    ctx.fillStyle='#12122a';
+    ctx.fillRect(0,0,W,H);
+
+    /* zero line */
+    var zeroY=pad.top+plotH/2;
+    ctx.strokeStyle='rgba(255,107,107,0.3)';
+    ctx.lineWidth=1;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.moveTo(pad.left,zeroY);
+    ctx.lineTo(pad.left+plotW,zeroY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    /* y-axis labels */
+    ctx.fillStyle='#8888a0';
+    ctx.font='11px Segoe UI, system-ui, sans-serif';
+    ctx.textAlign='right';
+    ctx.textBaseline='middle';
+    var ticks=[-range,-range/2,0,range/2,range];
+    ticks.forEach(function(v){
+        var y=pad.top+plotH/2-v/range*(plotH/2);
+        ctx.fillText((v*100).toFixed(1)+'%',pad.left-8,y);
+        if(v!==0){
+            ctx.strokeStyle='rgba(136,136,160,0.1)';
+            ctx.beginPath();
+            ctx.moveTo(pad.left,y);
+            ctx.lineTo(pad.left+plotW,y);
+            ctx.stroke();
+        }
+    });
+
+    /* dots */
+    sorted.forEach(function(e,i){
+        var x=pad.left+(i+0.5)/sorted.length*plotW;
+        var y=pad.top+plotH/2-e.car_full/range*(plotH/2);
+        var col='#8888a0';
+        if(e.favorable===true) col='#4ecdc4';
+        else if(e.favorable===false) col='#ff6b6b';
+        ctx.globalAlpha=0.8;
+        ctx.fillStyle=col;
+        ctx.beginPath();
+        ctx.arc(x,y,4.5,0,Math.PI*2);
+        ctx.fill();
+    });
+    ctx.globalAlpha=1;
+
+    /* legend */
+    var lx=pad.left+10, ly=pad.top+10;
+    var legs=[['#4ecdc4','Favorable'],['#ff6b6b','Unfavorable'],['#8888a0','Unknown']];
+    legs.forEach(function(l,i){
+        ctx.fillStyle=l[0];
+        ctx.beginPath();
+        ctx.arc(lx,ly+i*18,5,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle='#ccd';
+        ctx.font='11px Segoe UI, system-ui, sans-serif';
+        ctx.textAlign='left';
+        ctx.textBaseline='middle';
+        ctx.fillText(l[1],lx+10,ly+i*18);
+    });
+
+    /* x-axis label */
+    ctx.fillStyle='#8888a0';
+    ctx.font='11px Segoe UI, system-ui, sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='top';
+    ctx.fillText('Events (sorted by CAR)',pad.left+plotW/2,H-pad.bottom+14);
+
+    /* y-axis label */
+    ctx.save();
+    ctx.translate(16,pad.top+plotH/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('CAR [-5,+5]',0,0);
+    ctx.restore();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+[
+  {
+    "nct_id": "NCT01641640",
+    "title": "ION-3: Ledipasvir/Sofosbuvir in Treatment-Naive HCV GT1 Patients",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 647,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2013-03-06",
+    "completion_date": "2014-01-21",
+    "results_date": "2014-04-11",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02065869",
+    "title": "GS-US-337-0117: Sofosbuvir/Velpatasvir in Chronic HCV GT1-6",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 740,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2014-12-12",
+    "completion_date": "2015-09-30",
+    "results_date": "2016-05-20",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03036150",
+    "title": "FINCH-1: Filgotinib in Biologic-Naive RA on Methotrexate",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1755,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2017-01-24",
+    "completion_date": "2019-07-30",
+    "results_date": "2019-09-14",
+    "primary_endpoints": [
+      "ACR20 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02477332",
+    "title": "STELLAR: Selonsertib in NASH With Bridging Fibrosis or Cirrhosis",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 802,
+    "conditions": [
+      "Non-Alcoholic Steatohepatitis"
+    ],
+    "start_date": "2017-02-13",
+    "completion_date": "2019-03-01",
+    "results_date": "2019-04-11",
+    "primary_endpoints": [
+      "Improvement in fibrosis without worsening NASH"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02052778",
+    "title": "GS-US-292-0109: Elvitegravir/Cobicistat/FTC/TAF vs EFV/FTC/TDF in Treatment-Naive HIV-1",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 866,
+    "conditions": [
+      "HIV Infection"
+    ],
+    "start_date": "2014-04-08",
+    "completion_date": "2016-11-30",
+    "results_date": "2017-09-08",
+    "primary_endpoints": [
+      "Viral load suppression"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03036124",
+    "title": "FINCH-2: Filgotinib in bDMARD-Inadequate Rheumatoid Arthritis",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 449,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2017-01-25",
+    "completion_date": "2019-02-28",
+    "results_date": "2019-06-14",
+    "primary_endpoints": [
+      "ACR20 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02332720",
+    "title": "DISCOVER-1: Emtricitabine/TAF for PrEP in MSM and TGW",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 5387,
+    "conditions": [
+      "HIV Prevention"
+    ],
+    "start_date": "2017-03-06",
+    "completion_date": "2019-04-24",
+    "results_date": "2019-03-04",
+    "primary_endpoints": [
+      "HIV incidence"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02603432",
+    "title": "ACTT-1: Remdesivir in Hospitalized COVID-19 Patients",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1062,
+    "conditions": [
+      "COVID-19"
+    ],
+    "start_date": "2020-02-21",
+    "completion_date": "2020-04-19",
+    "results_date": "2020-05-22",
+    "primary_endpoints": [
+      "Time to recovery"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01480831",
+    "title": "Sofosbuvir Plus Ribavirin in HCV GT2/3",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 499,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2012-01-09",
+    "completion_date": "2012-10-31",
+    "results_date": "2013-04-23",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04280705",
+    "title": "SIMPLE-Severe: Remdesivir 5-Day vs 10-Day in Severe COVID-19",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 397,
+    "conditions": [
+      "COVID-19"
+    ],
+    "start_date": "2020-03-06",
+    "completion_date": "2020-04-10",
+    "results_date": "2020-05-27",
+    "primary_endpoints": [
+      "Clinical status on 7-point ordinal scale"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01878799",
+    "title": "Long-Term Safety of Bictegravir/FTC/TAF in HIV-1",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 645,
+    "conditions": [
+      "HIV Infection"
+    ],
+    "start_date": "2016-10-12",
+    "completion_date": "2020-12-31",
+    "results_date": "2021-03-01",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01559818",
+    "title": "GS-6620: Sofosbuvir/Ledipasvir in HCV GT1 With Cirrhosis",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 865,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2013-06-03",
+    "completion_date": "2014-04-30",
+    "results_date": "2014-10-16",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02740049",
+    "title": "Magrolimab Plus Azacitidine in Higher-Risk MDS",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 538,
+    "conditions": [
+      "Myelodysplastic Syndromes"
+    ],
+    "start_date": "2020-11-13",
+    "completion_date": "2023-09-30",
+    "results_date": "2024-01-15",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02607930",
+    "title": "Lenacapavir for HIV-1 Treatment in Heavily Pretreated Patients",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 72,
+    "conditions": [
+      "HIV Infection"
+    ],
+    "start_date": "2019-12-09",
+    "completion_date": "2021-03-31",
+    "results_date": "2021-12-05",
+    "primary_endpoints": [
+      "Viral load suppression"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02501135",
+    "title": "Open-Label Safety Extension of Filgotinib in Rheumatoid Arthritis",
+    "sponsor": "Gilead",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2088,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2017-01-24",
+    "completion_date": "2022-06-30",
+    "results_date": "2022-11-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  }
+]

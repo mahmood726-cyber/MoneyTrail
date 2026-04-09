@@ -1,0 +1,219 @@
+{
+  "industry_n": 259,
+  "industry_favorable": 155,
+  "industry_rate": 59.8,
+  "academic_n": 20,
+  "academic_favorable": 8,
+  "academic_rate": 40.0,
+  "risk_ratio": 1.495,
+  "chi_square": {
+    "chi2": 2.249,
+    "p_value": 0.133721
+  },
+  "per_sponsor": [
+    {
+      "name": "UMC Utrecht",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Beth Israel Deaconess Medical Center",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Memorial Sloan Kettering Cancer Center",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Chiang Mai University",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "University of Ulm",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Steno Diabetes Center Copenhagen",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Jing Luo",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Taichung Veterans General Hospital",
+      "total": 1,
+      "favorable": 1,
+      "rate": 100.0
+    },
+    {
+      "name": "Novo Nordisk",
+      "total": 12,
+      "favorable": 8,
+      "rate": 66.7
+    },
+    {
+      "name": "AbbVie",
+      "total": 17,
+      "favorable": 11,
+      "rate": 64.7
+    },
+    {
+      "name": "Bristol-Myers Squibb",
+      "total": 17,
+      "favorable": 11,
+      "rate": 64.7
+    },
+    {
+      "name": "Amgen",
+      "total": 14,
+      "favorable": 9,
+      "rate": 64.3
+    },
+    {
+      "name": "Sanofi",
+      "total": 16,
+      "favorable": 10,
+      "rate": 62.5
+    },
+    {
+      "name": "Pfizer",
+      "total": 21,
+      "favorable": 13,
+      "rate": 61.9
+    },
+    {
+      "name": "Gilead",
+      "total": 13,
+      "favorable": 8,
+      "rate": 61.5
+    },
+    {
+      "name": "AstraZeneca",
+      "total": 22,
+      "favorable": 13,
+      "rate": 59.1
+    },
+    {
+      "name": "GSK",
+      "total": 17,
+      "favorable": 10,
+      "rate": 58.8
+    },
+    {
+      "name": "Johnson & Johnson",
+      "total": 21,
+      "favorable": 12,
+      "rate": 57.1
+    },
+    {
+      "name": "Merck",
+      "total": 21,
+      "favorable": 12,
+      "rate": 57.1
+    },
+    {
+      "name": "Novartis",
+      "total": 23,
+      "favorable": 13,
+      "rate": 56.5
+    },
+    {
+      "name": "Eli Lilly",
+      "total": 23,
+      "favorable": 13,
+      "rate": 56.5
+    },
+    {
+      "name": "Roche",
+      "total": 22,
+      "favorable": 12,
+      "rate": 54.5
+    },
+    {
+      "name": "University Hospital, Linkoeping",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "University of Sao Paulo General Hospital",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "University at Buffalo",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "Cambridge University Hospitals NHS Foundation Trust",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "Fudan University",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "St George Hospital, Australia",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "University of Illinois at Chicago",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "Nanjing PLA General Hospital",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "London Health Sciences Centre",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "Hospital General Universitario Gregorio Maranon",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "Ottawa Heart Institute Research Corporation",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    },
+    {
+      "name": "NRG Oncology",
+      "total": 1,
+      "favorable": 0,
+      "rate": 0.0
+    }
+  ]
+}

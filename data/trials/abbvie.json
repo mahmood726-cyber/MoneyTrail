@@ -1,0 +1,386 @@
+[
+  {
+    "nct_id": "NCT01611090",
+    "title": "ENDURANCE-1: Glecaprevir/Pibrentasvir in GT1 Chronic HCV Infection",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 703,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2015-12-21",
+    "completion_date": "2017-02-06",
+    "results_date": "2017-10-05",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT01474512",
+    "title": "SELECT-COMPARE: Upadacitinib vs Adalimumab in Rheumatoid Arthritis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 1629,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2015-02-05",
+    "completion_date": "2018-12-20",
+    "results_date": "2019-06-18",
+    "primary_endpoints": [
+      "ACR20 response",
+      "Change in DAS28-CRP"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02246426",
+    "title": "M14-032: Venetoclax Plus Rituximab in Relapsed/Refractory CLL",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 389,
+    "conditions": [
+      "Chronic Lymphocytic Leukemia"
+    ],
+    "start_date": "2015-06-11",
+    "completion_date": "2018-03-15",
+    "results_date": "2018-06-04",
+    "primary_endpoints": [
+      "Progression-free survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01671735",
+    "title": "M13-982: Venetoclax in Relapsed/Refractory CLL With 17p Deletion",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 158,
+    "conditions": [
+      "Chronic Lymphocytic Leukemia"
+    ],
+    "start_date": "2013-05-28",
+    "completion_date": "2016-12-13",
+    "results_date": "2016-01-01",
+    "primary_endpoints": [
+      "Overall response rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02684292",
+    "title": "U-ACHIEVE: Upadacitinib Induction in Moderate-to-Severe Ulcerative Colitis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 988,
+    "conditions": [
+      "Ulcerative Colitis"
+    ],
+    "start_date": "2018-02-22",
+    "completion_date": "2021-04-01",
+    "results_date": "2021-10-16",
+    "primary_endpoints": [
+      "Clinical remission"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02035982",
+    "title": "MEASURE 1: Risankizumab vs Adalimumab in Moderate-to-Severe Plaque Psoriasis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 605,
+    "conditions": [
+      "Psoriasis"
+    ],
+    "start_date": "2016-07-08",
+    "completion_date": "2018-03-30",
+    "results_date": "2018-10-15",
+    "primary_endpoints": [
+      "PASI 90 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01685138",
+    "title": "Adalimumab in Moderate-to-Severe Hidradenitis Suppurativa",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 633,
+    "conditions": [
+      "Hidradenitis Suppurativa"
+    ],
+    "start_date": "2012-11-06",
+    "completion_date": "2015-02-20",
+    "results_date": "2016-01-20",
+    "primary_endpoints": [
+      "HiSCR response"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03006068",
+    "title": "ADVANCE: Atogepant for Episodic Migraine Prevention",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 873,
+    "conditions": [
+      "Migraine"
+    ],
+    "start_date": "2018-05-07",
+    "completion_date": "2019-12-18",
+    "results_date": "2021-03-25",
+    "primary_endpoints": [
+      "Change in monthly migraine days"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03580356",
+    "title": "Long-Term Safety of Upadacitinib in Atopic Dermatitis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 2584,
+    "conditions": [
+      "Atopic Dermatitis"
+    ],
+    "start_date": "2018-08-15",
+    "completion_date": "2022-06-30",
+    "results_date": "2022-11-01",
+    "primary_endpoints": [
+      "Safety",
+      "Adverse event monitoring"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01023308",
+    "title": "TURQUOISE-II: Ombitasvir/Paritaprevir/Ritonavir Plus Dasabuvir in GT1 HCV With Cirrhosis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 380,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2013-05-01",
+    "completion_date": "2014-09-10",
+    "results_date": "2014-11-12",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01505855",
+    "title": "Long-Term Efficacy and Safety of Adalimumab in Non-Infectious Uveitis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 226,
+    "conditions": [
+      "Uveitis"
+    ],
+    "start_date": "2010-07-01",
+    "completion_date": "2014-04-30",
+    "results_date": "2015-02-15",
+    "primary_endpoints": [
+      "Time to treatment failure"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT02348489",
+    "title": "MAGELLAN: Venetoclax Plus Azacitidine in Treatment-Naive AML",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 431,
+    "conditions": [
+      "Acute Myeloid Leukemia"
+    ],
+    "start_date": "2017-02-01",
+    "completion_date": "2020-01-20",
+    "results_date": "2020-09-21",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02970318",
+    "title": "PHOTON: Epcoritamab in Relapsed/Refractory Large B-Cell Lymphoma",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 738,
+    "conditions": [
+      "Diffuse Large B-Cell Lymphoma"
+    ],
+    "start_date": "2020-12-01",
+    "completion_date": "2023-11-30",
+    "results_date": "2024-03-15",
+    "primary_endpoints": [
+      "Overall response rate"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT00487539",
+    "title": "Adalimumab Safety in Juvenile Idiopathic Arthritis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE4",
+    "enrollment": 318,
+    "conditions": [
+      "Juvenile Idiopathic Arthritis"
+    ],
+    "start_date": "2007-06-01",
+    "completion_date": "2011-06-30",
+    "results_date": "2012-02-15",
+    "primary_endpoints": [
+      "Safety",
+      "ACR Pedi response"
+    ],
+    "has_results": true,
+    "favorable": null
+  },
+  {
+    "nct_id": "NCT01645280",
+    "title": "SELECT-BEYOND: Upadacitinib in DMARD-Refractory Rheumatoid Arthritis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 498,
+    "conditions": [
+      "Rheumatoid Arthritis"
+    ],
+    "start_date": "2014-07-16",
+    "completion_date": "2017-01-27",
+    "results_date": "2018-06-13",
+    "primary_endpoints": [
+      "ACR20 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT02571348",
+    "title": "VIALE-A: Venetoclax Plus Azacitidine in Newly Diagnosed AML",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 431,
+    "conditions": [
+      "Acute Myeloid Leukemia"
+    ],
+    "start_date": "2016-06-24",
+    "completion_date": "2019-10-04",
+    "results_date": "2020-03-09",
+    "primary_endpoints": [
+      "Overall survival"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT03596697",
+    "title": "Oral Rinvoq (Upadacitinib) in Ankylosing Spondylitis",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 187,
+    "conditions": [
+      "Ankylosing Spondylitis"
+    ],
+    "start_date": "2018-07-05",
+    "completion_date": "2019-12-10",
+    "results_date": "2020-06-01",
+    "primary_endpoints": [
+      "ASAS40 response"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT01466374",
+    "title": "Ombitasvir/Paritaprevir/Ritonavir Plus Ribavirin in GT4 HCV",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 135,
+    "conditions": [
+      "Hepatitis C"
+    ],
+    "start_date": "2013-12-19",
+    "completion_date": "2015-01-30",
+    "results_date": "2015-06-01",
+    "primary_endpoints": [
+      "Sustained virologic response (SVR12)"
+    ],
+    "has_results": true,
+    "favorable": true
+  },
+  {
+    "nct_id": "NCT04528667",
+    "title": "Elagolix for Uterine Fibroid-Associated Heavy Menstrual Bleeding",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 770,
+    "conditions": [
+      "Uterine Fibroids"
+    ],
+    "start_date": "2017-09-12",
+    "completion_date": "2020-03-31",
+    "results_date": "2020-07-01",
+    "primary_endpoints": [
+      "Menstrual blood loss reduction"
+    ],
+    "has_results": true,
+    "favorable": false
+  },
+  {
+    "nct_id": "NCT03891953",
+    "title": "Open-Label Extension of Risankizumab in Crohn's Disease",
+    "sponsor": "AbbVie",
+    "sponsor_class": "INDUSTRY",
+    "phase": "PHASE3",
+    "enrollment": 586,
+    "conditions": [
+      "Crohn's Disease"
+    ],
+    "start_date": "2019-03-15",
+    "completion_date": "2023-04-30",
+    "results_date": "2023-09-15",
+    "primary_endpoints": [
+      "Safety",
+      "Tolerability"
+    ],
+    "has_results": true,
+    "favorable": null
+  }
+]
