@@ -22,9 +22,13 @@ bias-adjusted pooling and supporting statistical methods.
 ## Run
 
 ```
+pip install -r requirements.txt
 python run_pipeline.py
 python -m pytest -q
 ```
+
+`yfinance` is optional (only the stock-collection scripts need it); see
+`requirements.txt`.
 
 ## E156
 

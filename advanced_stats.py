@@ -638,6 +638,13 @@ def mutual_information_analysis(trials: list) -> dict:
         type_counts[stype] = type_counts.get(stype, 0) + 1
         outcome_counts[outcome] = outcome_counts.get(outcome, 0) + 1
 
+    # Both sponsor classes must be present: the Jensen-Shannon divergence
+    # compares industry vs academic outcome distributions, which is undefined
+    # (and silently fabricates JSD=0.5 vs an all-zero pseudo-distribution) when
+    # one group is empty. Mirror bayesian_funding_effect's explicit error.
+    if type_counts.get("INDUSTRY", 0) == 0 or type_counts.get("OTHER", 0) == 0:
+        return {"error": "Need both industry and academic sponsors"}
+
     types = sorted(type_counts.keys())
     outcomes = sorted(outcome_counts.keys(), key=str)
 
@@ -1214,7 +1221,7 @@ def robust_regression(y, X, labels=None) -> dict:
     return {
         "coefficients": coefficients,
         "r_squared": round(r_squared, 4),
-        "adj_r_squared": round(1 - (1 - r_squared) * (n - 1) / (n - k - 1), 4) if n > k + 1 else None,
+        "adj_r_squared": round(1 - (1 - r_squared) * (n - 1) / (n - k), 4) if n > k else None,
         "f_stat": round(f_stat, 4) if f_stat is not None else None,
         "f_p_value": round(f_p, 6) if f_p is not None else None,
         "n": n,

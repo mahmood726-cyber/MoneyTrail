@@ -1,0 +1,11 @@
+# Runtime dependencies for MoneyTrail.
+# Version floors reflect the APIs used (numpy Generator, scipy.stats,
+# pandas DataFrame). Tested with numpy 1.26+, scipy 1.11+, pandas 2.0+.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+
+# Optional: only needed for the stock data-collection scripts
+# (download_stocks.py / collect_stocks.py). The analysis pipeline and the
+# test suite run without it. Install manually if you need stock collection:
+#   pip install "yfinance>=0.2"

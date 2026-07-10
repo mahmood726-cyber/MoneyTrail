@@ -260,6 +260,14 @@ class TestMutualInformation:
         assert result["normalized_mi"] > 0
         assert result["jensen_shannon_divergence_bits"] > 0.1
 
+    def test_single_class_returns_error(self):
+        """Only one sponsor class present -> JSD vs a non-existent group is
+        meaningless; must return an explicit error, not a fabricated 0.5."""
+        trials = [{"sponsor_class": "INDUSTRY", "favorable": True} for _ in range(3)]
+        result = mutual_information_analysis(trials)
+        assert "error" in result
+        assert "jensen_shannon_divergence_bits" not in result
+
 
 # -----------------------------------------------------------------------
 # 8. Survival Analysis
@@ -346,3 +354,19 @@ class TestRobustRegression:
             # (not always guaranteed, but with strong heterosk. they should)
         assert result["f_stat"] is not None
         assert result["f_p_value"] is not None
+
+    def test_adj_r_squared_uses_residual_df(self):
+        """Adjusted R^2 must use residual df = n-k (k already includes the
+        intercept), i.e. 1-(1-R2)*(n-1)/(n-k), NOT (n-k-1)."""
+        rng = np.random.default_rng(72)
+        n = 10
+        x = rng.normal(0, 1, n)
+        y = 1.0 + 2.0 * x + rng.normal(0, 0.5, n)
+        X = np.column_stack([np.ones(n), x])
+        result = robust_regression(y, X, labels=["intercept", "slope"])
+        r2 = result["r_squared"]
+        k = result["k"]  # includes intercept
+        correct = 1 - (1 - r2) * (n - 1) / (n - k)
+        buggy = 1 - (1 - r2) * (n - 1) / (n - k - 1)
+        assert abs(result["adj_r_squared"] - correct) < 1e-3
+        assert abs(result["adj_r_squared"] - buggy) > 1e-3
